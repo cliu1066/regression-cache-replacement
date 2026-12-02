@@ -1,0 +1,3 @@
+CONFIG: LinRegLru8WayConfig
+LABEL: Baseline - true LRU - 8-way
+make: Nothing to be done for 'default'.

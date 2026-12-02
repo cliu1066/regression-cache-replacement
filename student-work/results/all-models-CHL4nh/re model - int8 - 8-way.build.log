@@ -1,0 +1,609 @@
+CONFIG: re model - int8 - 8-way
+LABEL: 
+Makefile:48: target '-' given more than once in the same rule
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: overriding recipe for target 'model'
+Makefile:49: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: overriding recipe for target '-'
+Makefile:49: warning: ignoring old recipe for target '-'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: overriding recipe for target 'int8'
+Makefile:49: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/generators/tracegen/tracegen.mk:11: target '-' given more than once in the same rule
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: overriding recipe for target 'model'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: overriding recipe for target '-'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: ignoring old recipe for target '-'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: overriding recipe for target 'int8'
+/workspace/chipyard/generators/tracegen/tracegen.mk:12: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/generators/tracegen/tracegen.mk:14: target '-' given more than once in the same rule
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+Makefile:49: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: overriding recipe for target 'model'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: overriding recipe for target '-'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: ignoring old recipe for target '-'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: overriding recipe for target 'int8'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/generators/ara/chipyard.mk:9: target '-' given more than once in the same rule
+/workspace/chipyard/generators/ara/chipyard.mk:9: target 'model' given more than once in the same rule
+/workspace/chipyard/generators/ara/chipyard.mk:9: target '-' given more than once in the same rule
+/workspace/chipyard/generators/ara/chipyard.mk:9: target 'int8' given more than once in the same rule
+/workspace/chipyard/generators/ara/chipyard.mk:9: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:131: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:131: warning: overriding recipe for target 'model'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:131: warning: overriding recipe for target '-'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:131: warning: overriding recipe for target 'int8'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:130: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:150: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:131: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:131: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:131: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:131: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:150: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/ara/chipyard.mk:10: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:149: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:149: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:150: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:150: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:178: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:150: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:150: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:178: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:150: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:177: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:177: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:178: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:215: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:215: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:178: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:215: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:178: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:215: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:178: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:214: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:223: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:215: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:215: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:215: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:215: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:223: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:178: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:222: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:223: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:223: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:223: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:223: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:268: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:223: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:267: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:268: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:268: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:287: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:268: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:268: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:287: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:268: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:286: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '8-way/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:286: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:287: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:287: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:300: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:287: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:287: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:300: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:287: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:299: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:299: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:300: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target '8-way/gen-collateral/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target '8-way/gen-collateral/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:304: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:305: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:300: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:304: target 'model' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target 'int8' given more than once in the same rule
+/workspace/chipyard/common.mk:304: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '8-way/gen-collateral/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'int8'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '-'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target 'model'
+/workspace/chipyard/common.mk:305: warning: overriding group membership for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:317: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:317: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:305: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:317: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:305: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:317: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:305: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:313: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:451: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/generators/tracegen/tracegen.mk:15: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:451: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:317: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:451: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:317: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:451: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:317: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:450: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:451: warning: overriding recipe for target '8-way'
+/workspace/chipyard/common.mk:131: warning: ignoring old recipe for target '8-way'
+/workspace/chipyard/common.mk:455: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:451: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:455: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:451: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:455: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:451: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:455: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:451: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:454: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:454: *** mixed implicit and normal rules: deprecated syntax
+/workspace/chipyard/common.mk:459: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:455: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:459: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:455: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:459: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:455: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:459: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:455: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:458: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:458: *** mixed implicit and normal rules: deprecated syntax
+/workspace/chipyard/common.mk:462: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:459: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:462: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:459: warning: ignoring old recipe for target 'model'
+/workspace/chipyard/common.mk:462: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:459: warning: ignoring old recipe for target '-'
+/workspace/chipyard/common.mk:462: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:459: warning: ignoring old recipe for target 'int8'
+/workspace/chipyard/common.mk:461: target '-' given more than once in the same rule
+/workspace/chipyard/common.mk:461: *** mixed implicit and normal rules: deprecated syntax
+Makefile:193: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:317: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+Makefile:193: warning: overriding recipe for target 'model'
+/workspace/chipyard/common.mk:462: warning: ignoring old recipe for target 'model'
+Makefile:193: warning: overriding recipe for target '-'
+/workspace/chipyard/common.mk:462: warning: ignoring old recipe for target '-'
+Makefile:193: warning: overriding recipe for target 'int8'
+/workspace/chipyard/common.mk:462: warning: ignoring old recipe for target 'int8'
+Makefile:192: target '-' given more than once in the same rule
+Makefile:193: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:305: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+Makefile:192: target 'model' given more than once in the same rule
+Makefile:192: target '-' given more than once in the same rule
+Makefile:192: target 'int8' given more than once in the same rule
+Makefile:192: target '-' given more than once in the same rule
+Makefile:200: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+Makefile:193: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re'
+Makefile:200: warning: overriding recipe for target 'model'
+Makefile:193: warning: ignoring old recipe for target 'model'
+Makefile:200: warning: overriding recipe for target '-'
+Makefile:193: warning: ignoring old recipe for target '-'
+Makefile:200: warning: overriding recipe for target 'int8'
+Makefile:193: warning: ignoring old recipe for target 'int8'
+Makefile:199: target '-' given more than once in the same rule
+Makefile:200: warning: overriding recipe for target '8-way/chipyard.harness.TestHarness.re'
+Makefile:193: warning: ignoring old recipe for target '8-way/chipyard.harness.TestHarness.re'
+Makefile:199: target 'model' given more than once in the same rule
+Makefile:199: target '-' given more than once in the same rule
+Makefile:199: target 'int8' given more than once in the same rule
+Makefile:199: target '-' given more than once in the same rule
+Makefile:210: warning: overriding recipe for target 'model'
+Makefile:200: warning: ignoring old recipe for target 'model'
+Makefile:210: warning: overriding recipe for target '-'
+Makefile:200: warning: ignoring old recipe for target '-'
+Makefile:210: warning: overriding recipe for target 'int8'
+Makefile:200: warning: ignoring old recipe for target 'int8'
+Makefile:209: target '-' given more than once in the same rule
+Makefile:210: warning: overriding recipe for target '8-way'
+/workspace/chipyard/common.mk:451: warning: ignoring old recipe for target '8-way'
+Makefile:214: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/simulator-chipyard.harness-re'
+Makefile:210: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/simulator-chipyard.harness-re'
+Makefile:214: warning: overriding recipe for target 'model'
+Makefile:210: warning: ignoring old recipe for target 'model'
+Makefile:214: warning: overriding recipe for target '-'
+Makefile:210: warning: ignoring old recipe for target '-'
+Makefile:214: warning: overriding recipe for target 'int8'
+Makefile:210: warning: ignoring old recipe for target 'int8'
+Makefile:213: target '-' given more than once in the same rule
+Makefile:222: warning: overriding recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+/workspace/chipyard/common.mk:462: warning: ignoring old recipe for target '/workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re'
+Makefile:222: warning: overriding recipe for target 'model'
+Makefile:214: warning: ignoring old recipe for target 'model'
+Makefile:222: warning: overriding recipe for target '-'
+Makefile:214: warning: ignoring old recipe for target '-'
+Makefile:222: warning: overriding recipe for target 'int8'
+Makefile:214: warning: ignoring old recipe for target 'int8'
+Makefile:221: target '-' given more than once in the same rule
+Makefile:221: *** mixed implicit and normal rules: deprecated syntax
+make: Circular /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re <- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.re dependency dropped.
+make: Circular /workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re <- /workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re dependency dropped.
+make: Circular /workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re <- model dependency dropped.
+make: Circular - <- /workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re dependency dropped.
+make: Circular - <- model dependency dropped.
+make: Circular - <- - dependency dropped.
+make: Circular int8 <- /workspace/chipyard/sims/verilator/output/chipyard.harness.TestHarness.re dependency dropped.
+make: Circular int8 <- model dependency dropped.
+make: Circular int8 <- - dependency dropped.
+make: Circular int8 <- int8 dependency dropped.
+make: Circular int8 <- - dependency dropped.
+make: *** No rule to make target '/workspace/chipyard/.conda-env/riscv-tools/riscv64-unknown-elf/share/riscv-tests/isa/%', needed by '8-way/%'.  Stop.

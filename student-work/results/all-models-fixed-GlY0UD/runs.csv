@@ -1,0 +1,10 @@
+config,label,status,exit_code
+"LinRegLru8WayConfig","Baseline - true LRU - 8-way","completed",0
+"LinRegExactLru8WayConfig","Validation - exact-fill LRU - 8-way","completed",0
+"LinRegRandom8WayConfig","Baseline - Random - 8-way","completed",0
+"BatchLinReg2Int8Config","Original two-feature model - int8 - 8-way","completed",0
+"BatchLinReg2Fp32Config","Original two-feature model - fp32 - 8-way","completed",0
+"BatchLinReg5Int8Config","Original five-feature model - int8 - 8-way","completed",0
+"BatchLinReg5Fp32Config","Original five-feature model - fp32 - 8-way","completed",0
+"LinRegMcfFrequencyInt8Config","MCF frequency-only model - int8 - 8-way","completed",0
+"LinRegMcfFrequencyFp32Config","MCF frequency-only model - fp32 - 8-way","completed",0

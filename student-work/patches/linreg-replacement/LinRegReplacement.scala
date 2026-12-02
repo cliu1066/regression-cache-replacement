@@ -247,10 +247,182 @@ object LinRegReplacement {
       case i  => (s.take(i), s.drop(i + 1))
     }
     require(arith == "int8" || arith == "fp32", s"policy '$s': precision must be int8 or fp32")
-    new LinRegReplacement(n_ways, LinRegWeights.model(name), fp32 = arith == "fp32")
+    if (NotebookWeights.hasModel(name))
+      new NotebookReplacement(n_ways, NotebookWeights.model(name), arith == "fp32")
+    else
+      new LinRegReplacement(n_ways, LinRegWeights.model(name), fp32 = arith == "fp32")
   }
 }
 
 private object linregFp32Bits {
   def apply(f: Float): BigInt = BigInt(java.lang.Float.floatToRawIntBits(f).toLong & 0xffffffffL)
+}
+
+
+/** Notebook model extension bundled in the original filename.
+  * The original updater, state layout, linear scoring and fill interface above
+  * are retained. Only LinRegReplacement.fromString dispatch is extended.
+  *
+  * Additive notebook model port. The base class body above is retained.
+  * All replacement-state updates, insertion handling and packed state are
+  * inherited from the original policy. Only victim scoring is overridden.
+  * Feature clocks remain the original SET-LOCAL clocks, not global trace time.
+  */
+case class NotebookModel(
+    name: String,
+    features: Seq[String],
+    rawWeights: Seq[Double],
+    evictHighest: Boolean,
+    lruRankZeroIsMru: Boolean) {
+  require(features.nonEmpty && features.distinct.size == features.size)
+  require(features.size == rawWeights.size)
+  features.foreach(NotebookReplacement.factors)
+  require(rawWeights.forall(w => !w.isNaN && !w.isInfinite && !w.toFloat.isInfinite))
+  require(rawWeights.exists(_ != 0.0))
+  lazy val int8Weights: Seq[Int] = {
+    val scale = rawWeights.map(math.abs).max
+    rawWeights.map(w => math.round(w / scale * 127.0).toInt)
+  }
+  def activeIndices(fp32: Boolean): Seq[Int] = features.indices.filter { i =>
+    if (fp32) rawWeights(i) != 0.0
+    else int8Weights(i) != 0 && !NotebookReplacement.factors(features(i)).forall(_ == "set_pressure")
+  }
+}
+
+object NotebookReplacement {
+  val baseFeatures = Set("recency", "frequency", "age", "lru_rank", "last_reuse", "set_pressure")
+  def factors(term: String): Seq[String] = {
+    val result = term.split(" ", -1).toSeq.flatMap { token =>
+      val parts = token.split("\\^", -1)
+      require(parts.length <= 2 && baseFeatures.contains(parts(0)), s"unsupported term '$term'")
+      val exponent = if (parts.length == 1) 1 else parts(1).toInt
+      require(exponent == 1 || exponent == 2, s"unsupported exponent in '$term'")
+      Seq.fill(exponent)(parts(0))
+    }
+    require(result.nonEmpty && result.size <= 2, s"only degree 1/2 terms supported: '$term'")
+    result
+  }
+
+  /** Ask the ORIGINAL updater for just the fields required by active terms.
+    * Recency reuses its idle counter by requesting last_reuse. This intentionally
+    * retains the extra last_reuse field to avoid changing the original updater.
+    * The original updater always stores recency ranks as well.
+    */
+  def stateModel(model: NotebookModel, fp32: Boolean): LinRegModel = {
+    val needed = model.activeIndices(fp32).flatMap(i => factors(model.features(i))).toSet
+    val deps = if (needed.contains("recency")) needed + "last_reuse" else needed
+    val fields = LinRegReplacement.allFeatures.filter(deps.contains)
+    // A constant ranking still needs a valid nonempty LinRegModel for its parent.
+    val selected = if (fields.nonEmpty) fields else Seq("lru_rank")
+    LinRegModel(
+      name = s"state-adapter-only-${model.name}",
+      features = selected,
+      rawWeights = selected.map(_ => 1.0), // parent weights are never used for scoring
+      evictHighest = model.evictHighest,
+      lruRankZeroIsMru = model.lruRankZeroIsMru)
+  }
+
+
+}
+
+class NotebookReplacement(nWays: Int, val notebookModel: NotebookModel, val notebookFp32: Boolean)
+    extends LinRegReplacement(nWays, NotebookReplacement.stateModel(notebookModel, notebookFp32), notebookFp32) {
+  import NotebookReplacement._
+  private val rankWidth = log2Ceil(nWays)
+  private val active = notebookModel.activeIndices(notebookFp32)
+  private val terms = active.map(notebookModel.features(_))
+  // Decode the ORIGINAL parent's packed layout; no update logic is duplicated.
+  private val fields: Seq[(String, Int)] =
+    Seq("valid" -> 1, "rec" -> rankWidth) ++
+    (if (model.has("frequency")) Seq("frequency" -> LinRegReplacement.freqBits) else Nil) ++
+    (if (model.has("age")) Seq("age" -> LinRegReplacement.timeBits) else Nil) ++
+    (if (model.has("last_reuse")) Seq("idle" -> LinRegReplacement.timeBits, "last_reuse" -> LinRegReplacement.timeBits) else Nil)
+  private val bitsPerWay = fields.map(_._2).sum
+  private val hasPressure = model.has("set_pressure")
+  private val pressureOffset = nWays * bitsPerWay
+  require(nBits == pressureOffset + (if (hasPressure) LinRegReplacement.pressBits + LinRegReplacement.windowBits else 0),
+    "Original LinRegReplacement state layout has changed; update the notebook decoder")
+
+  private def decode(state: UInt, i: Int): Map[String, UInt] = {
+    var offset = i * bitsPerWay
+    fields.map { case (name, width) =>
+      val raw = state(offset + width - 1, offset)
+      offset += width
+      name -> (if (name == "rec") raw ^ i.U(rankWidth.W) else raw)
+    }.toMap
+  }
+
+  private def feature(name: String, way: Map[String, UInt], pressure: Option[UInt]): UInt = name match {
+    case "recency" => way("idle")
+    case "lru_rank" => if (notebookModel.lruRankZeroIsMru) way("rec") else (nWays - 1).U(rankWidth.W) - way("rec")
+    case "set_pressure" => pressure.get
+    case base if baseFeatures.contains(base) => way(base)
+    case term => factors(term).map(f => feature(f, way, pressure)).reduce(_ * _)
+  }
+
+  override def get_replace_way(state: UInt): UInt = {
+    val ways = (0 until nWays).map(decode(state, _))
+    val pressure = if (hasPressure) Some(state(pressureOffset + LinRegReplacement.pressBits - 1, pressureOffset)) else None
+    val values = ways.map(w => terms.map(t => feature(t, w, pressure)))
+    val indices = (0 until nWays).map(_.U(rankWidth.W))
+    val scored = if (!notebookFp32) {
+      val weights = active.map(notebookModel.int8Weights(_))
+      val scores = values.map(x => (x zip weights).map { case (v, w) => v.zext * w.S }.reduceOption(_ +& _).getOrElse(0.S(1.W)))
+      (scores zip indices).reduce { (a, b) =>
+        val takeB = if (notebookModel.evictHighest) b._1 > a._1 else b._1 < a._1
+        (Mux(takeB, b._1, a._1), Mux(takeB, b._2, a._2))
+      }._2
+    } else {
+      val weights = active.map(i => notebookModel.rawWeights(i).toFloat)
+      val scores = values.map(v => notebookFp32Score(v, weights))
+      (scores zip indices).reduce { (a, b) =>
+        val compare = Module(new hardfloat.CompareRecFN(8, 24))
+        compare.io.a := b._1
+        compare.io.b := a._1
+        compare.io.signaling := false.B
+        val takeB = if (notebookModel.evictHighest) compare.io.gt else compare.io.lt
+        (Mux(takeB, b._1, a._1), Mux(takeB, b._2, a._2))
+      }._2
+    }
+    val empty = VecInit(ways.map(w => !w("valid").asBool)).asUInt
+    Mux(empty.orR, PriorityEncoder(empty), scored)
+  }
+
+  private def fp32Bits(f: Float): BigInt = BigInt(java.lang.Float.floatToRawIntBits(f).toLong & 0xffffffffL)
+  private def notebookFp32Score(values: Seq[UInt], weights: Seq[Float]): UInt = {
+    val products = (values zip weights).map { case (x, w) =>
+      if (x.getWidth <= 8) {
+        // Same constant-product LUT arithmetic as the original linear policy.
+        val table = (0 until (1 << x.getWidth)).map(v => fp32Bits(w * v.toFloat))
+        hardfloat.recFNFromFN(8, 24, VecInit(table.map(_.U(32.W)))(x))
+      } else {
+        // Only wider polynomial terms need the new conversion/multiply path.
+        val convert = Module(new hardfloat.INToRecFN(x.getWidth, 8, 24))
+        convert.io.signedIn := false.B
+        convert.io.in := x
+        convert.io.roundingMode := hardfloat.consts.round_near_even
+        convert.io.detectTininess := hardfloat.consts.tininess_afterRounding
+        val multiply = Module(new hardfloat.MulRecFN(8, 24))
+        multiply.io.a := convert.io.out
+        multiply.io.b := hardfloat.recFNFromFN(8, 24, fp32Bits(w).U(32.W))
+        multiply.io.roundingMode := hardfloat.consts.round_near_even
+        multiply.io.detectTininess := hardfloat.consts.tininess_afterRounding
+        multiply.io.out
+      }
+    }
+    if (products.isEmpty) return 0.U(33.W)
+    products.reduceLeft { (a, b) =>
+      val add = Module(new hardfloat.AddRecFN(8, 24))
+      add.io.subOp := false.B
+      add.io.a := a
+      add.io.b := b
+      add.io.roundingMode := hardfloat.consts.round_near_even
+      add.io.detectTininess := hardfloat.consts.tininess_afterRounding
+      add.io.out
+    }
+  }
+
+  println(s"[NotebookReplacement] ${notebookModel.name}: inherited $nBits bits/set, " +
+    s"active terms ${terms.mkString(",")}; state-adapter-only weights above are NOT scoring weights; " +
+    (if (notebookFp32) s"fp32 ${active.map(i => notebookModel.rawWeights(i).toFloat).mkString(",")}" else s"int8 ${active.map(notebookModel.int8Weights(_)).mkString(",")}"))
 }
