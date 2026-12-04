@@ -8,4 +8,4 @@ detect         603715     426156      65568      65536          0      32771    
 CHECKSUM,16354626226523808691
 %Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
 [UART] UART0 is here (stdin/stdout).
-- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.LinReg5StdHiFp32EightWayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.LinReg5RawFp32EightWayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
