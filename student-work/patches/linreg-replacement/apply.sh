@@ -16,8 +16,6 @@ Usage:
   bash apply.sh --run-all [PROGRAM.riscv]       Run all 11 configs with labeled logs
   bash apply.sh --run-polynomial [PROGRAM.riscv] Run only the four polynomial approximations
   bash apply.sh --run-standardization [PROGRAM.riscv] LRU, Random vs linreg5raw (int8, fp32)
-  bash apply.sh --build-benchmark SOURCE.c [OUTPUT.riscv]
-  bash apply.sh --generated-dir DIRECTORY      Install an exported model registry
 
 Default program: /workspace/output/isp_bench.riscv
 Results: /workspace/student-work/results/linreg-<group>-<unique-id>/
@@ -30,21 +28,19 @@ load_environment() {
 }
 
 validate_sources() {
-  local model_dir="$1"
   local file
   for file in LinRegWeights.scala LinRegConfigs.scala; do
-    [[ -f "$model_dir/$file" ]] || { echo "Missing $model_dir/$file" >&2; return 1; }
+    [[ -f "$HERE/$file" ]] || { echo "Missing $HERE/$file" >&2; return 1; }
   done
 }
 
 install_policy() {
-  local model_dir="$1"
   local replacement="$UTIL_DIR/Replacement.scala"
-  validate_sources "$model_dir"
+  validate_sources
 
   # Reuse the same exact-fill patch already supplied with the project.
   bash "$HERE/../dcache-exact-fill/apply.sh"
-  cp "$HERE/LinRegReplacement.scala" "$model_dir/LinRegWeights.scala" "$UTIL_DIR/"
+  cp "$HERE/LinRegReplacement.scala" "$HERE/LinRegWeights.scala" "$UTIL_DIR/"
 
   if ! grep -q 'LinRegReplacement.fromString' "$replacement"; then
     sed -i '/def fromString/,/case t =>/{/case "lru" *=> new TrueLRU(n_ways)/a\    case r if r.startsWith("linreg") => LinRegReplacement.fromString(r, n_ways)
@@ -60,7 +56,7 @@ install_policy() {
   if [[ -L "$CONFIG_DIR/LinRegConfigs.scala" ]]; then
     rm -f "$CONFIG_DIR/LinRegConfigs.scala"
   fi
-  cp "$model_dir/LinRegConfigs.scala" "$CONFIG_DIR/LinRegConfigs.scala"
+  cp "$HERE/LinRegConfigs.scala" "$CONFIG_DIR/LinRegConfigs.scala"
   rm -f "$CY/.classpath_cache/chipyard.jar"
   echo '[linreg] installed the existing three Scala filenames; next build recompiles'
 }
@@ -73,28 +69,10 @@ policy_is_installed() {
   grep -q 'LinRegReplacement.fromString' "$UTIL_DIR/Replacement.scala"
 }
 
-build_benchmark() {
-  local source="$1"
-  [[ -f "$source" ]] || { echo "C source missing: $source" >&2; return 2; }
-  source=$(realpath -- "$source")
-  local output="${2:-$HERE/benchmarks/build/$(basename -- "${source%.c}").riscv}"
-  mkdir -p -- "$(dirname -- "$output")"
-  output=$(realpath -- "$output")
-  load_environment
-
-  # Same default ISA, ABI and HTIF linker settings as the course Makefile.
-  riscv64-unknown-elf-gcc \
-    -std=gnu99 -O2 -Wall -Wextra -fno-common -fno-builtin-printf \
-    -march="${ARCH:-rv64imafd}" -mabi="${ABI:-lp64d}" -mcmodel=medany \
-    -specs=htif_nano.specs -I/workspace/course/benchmarks \
-    "$source" -o "$output" -static -T htif.ld
-  printf 'Built benchmark: %s\n' "$output"
-}
-
 run_models() {
   local group="$1"
   local benchmark="${2:-/workspace/output/isp_bench.riscv}"
-  validate_sources "$HERE"
+  validate_sources
   if [[ "$benchmark" != '/workspace/output/isp_bench.riscv' ]]; then
     [[ -f "$benchmark" && -r "$benchmark" && -s "$benchmark" ]] || {
       echo "Benchmark missing or unreadable: $benchmark" >&2
@@ -110,7 +88,7 @@ run_models() {
   if policy_is_installed; then
     echo '[linreg] policy already matches; reusing installed sources'
   else
-    install_policy "$HERE"
+    install_policy
   fi
 
   local -a runs=(
@@ -197,7 +175,7 @@ run_models() {
 }
 
 case "${1:-}" in
-  '') install_policy "$HERE" ;;
+  '') install_policy ;;
   --help|-h) usage ;;
   --run-standardization)
     shift
@@ -213,15 +191,6 @@ case "${1:-}" in
     else
       run_models polynomial "${1:-/workspace/output/isp_bench.riscv}"
     fi
-    ;;
-  --build-benchmark)
-    shift
-    [[ $# -ge 1 && $# -le 2 ]] || { usage >&2; exit 2; }
-    build_benchmark "$@"
-    ;;
-  --generated-dir)
-    [[ $# -eq 2 ]] || { usage >&2; exit 2; }
-    install_policy "$(cd "$2" && pwd)"
     ;;
   *) usage >&2; exit 2 ;;
 esac

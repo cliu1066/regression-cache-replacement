@@ -12,7 +12,3 @@ class WithDCachePolicyExact(policy: String) extends Config((site, here, up) => {
     case t => t
   }
 })
-
-/** True LRU through the fill-aware path. Must match an "lru" config's cycle and
-  * miss counts exactly; any difference means the patch broke something. */
-class LruExactL1Config extends Config(new WithDCachePolicyExact("lru-exact") ++ new LargeL1Config)

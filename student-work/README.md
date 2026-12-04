@@ -1,21 +1,18 @@
 # Linear Regression Cache Replacement (ECE 562)
 
-Student work for a linear-regression-based L1 D$ replacement policy on Rocket (Chipyard), compared against LRU and Random. Covers the latest `main` (commits `80fa00b` "integrate exact features from datasci training" and `dac974e` cleanup, plus the earlier `cc511e9` LRU/Random configs).
+Student work for a linear-regression-based L1 D$ replacement policy on Rocket (Chipyard), compared against LRU and Random. Covers the latest `main` (commits `80fa00b` "integrate exact features from datasci training" and `dac974e` cleanup).
 
 ## What's new
 
 | Item | Location | Purpose |
 |---|---|---|
-| LRU / Random configs | `cache-replacement/ReplacementConfigs.scala` | Baselines: `LruL1Config`, `RandomL1Config` |
 | Exact-fill patch | `patches/dcache-exact-fill/` | Makes the D$ report true line insertions to the policy |
 | Linreg policy | `patches/linreg-replacement/` | The regression-based replacement policy and its configs |
 | `.gitignore` | repo root | Ignores `.metals/`, `.scala-build/`, `.bloop/`, `.bsp/`, `.vscode/` |
 
 ## Configurations
 
-The baseline configs in `cache-replacement/ReplacementConfigs.scala` sit on `LargeL1Config` (16 KiB, 64 sets x 4 ways x 64 B): `LruL1Config` (`lru`), `RandomL1Config` (`random`) and `LruExactL1Config` (`lru-exact`).
-
-The linreg configs in `patches/linreg-replacement/LinRegConfigs.scala` all use an 8-way D$ with the same 16 KiB capacity (32 sets x 8 ways x 64 B), which matches the 8-way training traces:
+All configs, including the LRU and Random baselines, are in `patches/linreg-replacement/LinRegConfigs.scala`. They use an 8-way D$ with the 16 KiB capacity of `LargeL1Config` (32 sets x 8 ways x 64 B), which matches the 8-way training traces:
 
 | Config | Policy string | Notes |
 |---|---|---|
@@ -84,7 +81,7 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    ```bash
    bash /workspace/student-work/patches/linreg-replacement/apply.sh
    ```
-   To apply only the exact-fill patch and `LruExactL1Config`, run `patches/dcache-exact-fill/apply.sh` instead. Both scripts delete the cached `chipyard.jar`, so the next build recompiles.
+   To apply only the exact-fill patch, run `patches/dcache-exact-fill/apply.sh` instead. Both scripts delete the cached `chipyard.jar`, so the next build recompiles.
 
 3. Build the benchmark once:
    ```bash
@@ -103,10 +100,10 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
 
 5. Verify the patch before trusting any results:
    ```bash
-   make CONFIG=LruL1Config
-   make CONFIG=LruExactL1Config
+   make CONFIG=Lru8WayConfig
+   make CONFIG=ExactLru8WayConfig
    ```
-   Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something.
+   Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something. `--run-all` includes both.
 
 6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU, Random and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
 
