@@ -1,3 +1,0 @@
-CONFIG: BatchLinReg2Int8Config
-LABEL: Original two-feature model - int8 - 8-way
-make: Nothing to be done for 'default'.

@@ -13,17 +13,19 @@ Student work for a linear-regression-based L1 D$ replacement policy on Rocket (C
 
 ## Configurations
 
-All configs sit on top of `LargeL1Config` (16 KiB, 4-way L1 I$ and D$; 64 sets x 4 ways x 64 B).
+The baseline configs in `cache-replacement/ReplacementConfigs.scala` sit on `LargeL1Config` (16 KiB, 64 sets x 4 ways x 64 B): `LruL1Config` (`lru`), `RandomL1Config` (`random`) and `LruExactL1Config` (`lru-exact`).
+
+The linreg configs in `patches/linreg-replacement/LinRegConfigs.scala` all use an 8-way D$ with the same 16 KiB capacity (32 sets x 8 ways x 64 B), which matches the 8-way training traces:
 
 | Config | Policy string | Notes |
 |---|---|---|
-| `LruL1Config` | `lru` | Stock true LRU |
-| `RandomL1Config` | `random` | Stock random |
-| `LruExactL1Config` | `lru-exact` | True LRU through the fill-aware path. Sanity check: cycles and misses must match `LruL1Config` exactly |
-| `LinReg5Int8Config` | `linreg5-int8` | 5 features, int8 weights |
-| `LinReg5Fp32Config` | `linreg5-fp32` | 5 features, fp32 weights |
-| `LinReg2Int8Config` | `linreg2-int8` | 2 features, int8 weights |
-| `LinReg2Fp32Config` | `linreg2-fp32` | 2 features, fp32 weights |
+| `LinRegLru8WayConfig` | `lru` | Baseline |
+| `LinRegExactLru8WayConfig` | `lru-exact` | Must match `LinRegLru8WayConfig` exactly |
+| `LinRegRandom8WayConfig` | `random` | Baseline |
+| `LinReg5RawInt8EightWayConfig` / `...Fp32...` | `linreg5raw-int8` / `-fp32` | Five-feature model, scaler folded in, evicts highest score |
+| `LinRegMcfFrequencyInt8Config` / `...Fp32...` | `linreg_mcf_frequency-int8` / `-fp32` | mcf-trained, frequency only |
+| `LinRegMixedPolyApproxInt8Config` / `...Fp32...` | `linreg_mixed_poly_approx-int8` / `-fp32` | Degree-2 polynomial (approximation) |
+| `LinRegMcfPolyApproxInt8Config` / `...Fp32...` | `linreg_mcf_poly_approx-int8` / `-fp32` | Degree-2 polynomial, mcf-trained (approximation) |
 
 Policy strings have the form `<model>-int8` or `<model>-fp32`. Models are defined in `LinRegWeights.scala`.
 
@@ -36,31 +38,36 @@ Policy strings have the form `<model>-int8` or `<model>-fp32`. Models are define
 - Debug trace, off by default: run the simulator with `+dcache_fill_trace=1` to print refill/insert events.
 
 ### Linreg policy (`linreg-replacement`)
-Score per way is `sum(w_i * x_i)`. Empty ways are filled first (lowest index). Otherwise the way with the **lowest** score is evicted, and ties go to the lower way. Intercept and un-standardizing constants are dropped because they are identical across ways.
+A model is a list of terms with weights on raw hardware values: `score = sum(w_t * term_t)`, where a term is one feature or the product of two (`"frequency lru_rank"`). Empty ways are filled first (lowest index). Otherwise the way with the highest score (`evictHighest = true`) or the lowest is evicted, and ties go to the lower way. Constants that are the same for every way (the intercept, the scaler's mean, terms using only `set_pressure`) are dropped because they cannot change the victim.
 
 | Feature | Range | Meaning |
 |---|---|---|
+| `recency` | 0-255 | Set accesses since the line was last touched |
 | `frequency` | 0-15 | Hits since the line was loaded |
 | `age` | 0-255 | Set accesses since the line was loaded |
 | `lru_rank` | 0..ways-1 | 0 = most recently used |
 | `last_reuse` | 0-255 | Set accesses between the line's last two touches (255 = none yet) |
-| `set_pressure` | 0-15 | Misses in the current 256-access window (tumbling window) |
+| `set_pressure` | 0-15 | Per set: misses in the current 256-access window (tumbling window) |
 
-Models (weights are the Lasso-trained values, used as-is):
+`linreg5raw` uses the notebook's cross-workload Lasso weights (alpha 0.01). They were trained on StandardScaler features, so `LinRegWeights.fromStandardized` divides each weight by the scaler's `scale_` to get raw-value weights. The target is the predicted time to the next use, so the highest score is evicted.
 
-| Model | Features | Weights |
-|---|---|---|
-| `linreg5` | frequency, age, lru_rank, last_reuse, set_pressure | 0.289275, -0.019032, -0.329128, 0.022885, 0.064638 |
-| `linreg2` | frequency, lru_rank | 0.187185, -0.239058 |
+| Feature | Trained (standardized) | scale_ | Raw weight | int8 |
+|---|---:|---:|---:|---:|
+| frequency | +0.289275 | 0.490166 | +0.590157 | 127 |
+| age | -0.019032 | 35.394199 | -0.000538 | 0 |
+| lru_rank | -0.329128 | 2.291288 | -0.143643 | -31 |
+| last_reuse | +0.022885 | 2.173907 | +0.010527 | 2 |
+| set_pressure | +0.064638 | 1.201895 | dropped | - |
+
+The mcf-frequency and polynomial models are kept as they were run in `allmods`. They still evict the lowest score, and the polynomial models use standardized coefficients as raw weights.
 
 Arithmetic:
-- **int8**: weights scaled so the largest |w| is 127 and rounded (`linreg5`: 112, -7, -127, 9, 25; `linreg2`: 99, -127), then an exact integer multiply-add.
-- **fp32**: IEEE single precision. Each `w_i * x_i` is a constant lookup table built at elaboration, summed with HardFloat adders and compared with HardFloat comparators.
+- **int8**: weights scaled so the largest |w| is 127 and rounded, then an exact integer multiply-add.
+- **fp32**: IEEE single precision with HardFloat. Products of inputs up to 8 bits wide are constant lookup tables built at elaboration. Wider products are converted and multiplied. Sums use HardFloat adders and ways are compared with HardFloat comparators.
 
 Notes:
-- `set_pressure` is the same for every way in a set, so it never changes the victim. It is kept only to match the trained model.
+- Only the counters a model uses are stored. Elaboration prints each model's active terms, weights and state bits per set, and lists any dropped term.
 - Only per-set use in the D$ is supported, and ways must be a power of two greater than 1.
-- Elaboration prints the model, weights and state bits per set. It warns if an int8 weight rounds to 0.
 
 ## How to run
 
@@ -88,8 +95,8 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
 4. Build a simulator, then run it (replace the config name):
    ```bash
    cd /workspace/chipyard/sims/verilator
-   make CONFIG=LinReg5Int8Config
-   ./simulator-chipyard.harness-LinReg5Int8Config /workspace/output/isp_bench.riscv
+   make CONFIG=LinReg5RawInt8EightWayConfig
+   ./simulator-chipyard.harness-LinReg5RawInt8EightWayConfig /workspace/output/isp_bench.riscv
    ```
    The `quiz-run <Config>` shortcut runs the same simulator on the ISP benchmark.
    Confirm a config is visible with `make find-configs`.
@@ -101,13 +108,13 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    ```
    Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something.
 
-6. Compare policies: run `isp_bench` on `LruL1Config`, `RandomL1Config`, then each `LinReg*` config, and compare cycles and D$ misses.
+6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
 
 ## Changing weights or adding a model
-Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and a case in `model(name)`), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.
+Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and list it in `models`; use `fromStandardized` for weights trained on StandardScaler features), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.
 
 ## Troubleshooting
 - **Config not found**: rerun `apply.sh` (the symlink is lost on container exit), then `make find-configs`.
 - **Edits not picked up**: the cached jar was not removed. `rm -f /workspace/chipyard/.classpath_cache/chipyard.jar` and rebuild.
 - **`SKIPPED ... already exists in Chipyard`** at startup: two files share a name, so rename yours.
-- **`unknown LinReg model`**: the policy name must be `linreg5` or `linreg2` plus `-int8` or `-fp32`.
+- **`unknown LinReg model`**: the model name must be one listed in `LinRegWeights.models`, plus `-int8` or `-fp32`.

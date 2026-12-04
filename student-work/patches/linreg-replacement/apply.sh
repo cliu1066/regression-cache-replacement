@@ -13,8 +13,9 @@ usage() {
   cat <<'HELP'
 Usage:
   bash apply.sh                                Install the policy as before
-  bash apply.sh --run-all [PROGRAM.riscv]       Run all 13 configs with labeled logs
+  bash apply.sh --run-all [PROGRAM.riscv]       Run all 11 configs with labeled logs
   bash apply.sh --run-polynomial [PROGRAM.riscv] Run only the four polynomial approximations
+  bash apply.sh --run-standardization [PROGRAM.riscv] LRU vs linreg5raw (int8, fp32)
   bash apply.sh --build-benchmark SOURCE.c [OUTPUT.riscv]
   bash apply.sh --generated-dir DIRECTORY      Install an exported model registry
 
@@ -34,11 +35,6 @@ validate_sources() {
   for file in LinRegWeights.scala LinRegConfigs.scala; do
     [[ -f "$model_dir/$file" ]] || { echo "Missing $model_dir/$file" >&2; return 1; }
   done
-  if grep -q 'NotebookWeights.hasModel' "$HERE/LinRegReplacement.scala" &&
-    ! grep -Eq '^[[:space:]]*object NotebookWeights[[:space:]]*\{' "$model_dir/LinRegWeights.scala"; then
-    echo 'Mixed file versions: LinRegWeights.scala is missing NotebookWeights. Copy the matched Scala files together.' >&2
-    return 1
-  fi
 }
 
 install_policy() {
@@ -123,15 +119,20 @@ run_models() {
     'LinRegMcfPolyApproxInt8Config|APPROXIMATION - MCF polynomial - two printed terms - int8'
     'LinRegMcfPolyApproxFp32Config|APPROXIMATION - MCF polynomial - two printed terms - fp32'
   )
+  if [[ "$group" == standardization ]]; then
+    runs=(
+      'LinRegLru8WayConfig|Baseline - true LRU - eight-way'
+      'LinReg5RawInt8EightWayConfig|Five-feature model, standardized, evict highest - int8 - eight-way'
+      'LinReg5RawFp32EightWayConfig|Five-feature model, standardized, evict highest - fp32 - eight-way'
+    )
+  fi
   if [[ "$group" == all ]]; then
     runs=(
       'LinRegLru8WayConfig|Baseline - true LRU - eight-way'
       'LinRegExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
       'LinRegRandom8WayConfig|Baseline - Random - eight-way'
-      'LinReg2Int8EightWayConfig|Original two-feature model - int8 - eight-way'
-      'LinReg2Fp32EightWayConfig|Original two-feature model - fp32 - eight-way'
-      'LinReg5Int8EightWayConfig|Original five-feature model - int8 - eight-way'
-      'LinReg5Fp32EightWayConfig|Original five-feature model - fp32 - eight-way'
+      'LinReg5RawInt8EightWayConfig|Five-feature model, standardized, evict highest - int8 - eight-way'
+      'LinReg5RawFp32EightWayConfig|Five-feature model, standardized, evict highest - fp32 - eight-way'
       'LinRegMcfFrequencyInt8Config|MCF frequency-only model - int8 - eight-way'
       'LinRegMcfFrequencyFp32Config|MCF frequency-only model - fp32 - eight-way'
       "${runs[@]}"
@@ -197,6 +198,11 @@ run_models() {
 case "${1:-}" in
   '') install_policy "$HERE" ;;
   --help|-h) usage ;;
+  --run-standardization)
+    shift
+    [[ $# -le 1 ]] || { usage >&2; exit 2; }
+    run_models standardization "${1:-/workspace/output/isp_bench.riscv}"
+    ;;
   --run-all|--run-polynomial)
     action="$1"
     shift
