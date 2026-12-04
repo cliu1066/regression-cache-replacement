@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the nine installed configs after the comparison wrappers were created.
+# Re-run the five baseline and MCF frequency configs installed by apply.sh.
 # Model entries live in an ARRAY, never in stdin. UART and make get /dev/null.
 set -eo pipefail
 
@@ -11,19 +11,11 @@ cd /workspace/chipyard/sims/verilator
   echo 'Missing benchmark: run make -C /workspace/course/benchmarks OUTDIR=/workspace/output' >&2
   exit 1
 }
-[[ -f /workspace/chipyard/generators/chipyard/src/main/scala/config/AllModels8WayConfigs.scala ]] || {
-  echo 'Comparison wrapper configs are missing. Use the same container as the previous batch.' >&2
-  exit 1
-}
 
 RUNS=(
-  'LinRegLru8WayConfig|Baseline - true LRU - 8-way'
-  'LinRegExactLru8WayConfig|Validation - exact-fill LRU - 8-way'
-  'LinRegRandom8WayConfig|Baseline - Random - 8-way'
-  'BatchLinReg2Int8Config|Original two-feature model - int8 - 8-way'
-  'BatchLinReg2Fp32Config|Original two-feature model - fp32 - 8-way'
-  'BatchLinReg5Int8Config|Original five-feature model - int8 - 8-way'
-  'BatchLinReg5Fp32Config|Original five-feature model - fp32 - 8-way'
+  'Lru8WayConfig|Baseline - true LRU - 8-way'
+  'ExactLru8WayConfig|Validation - exact-fill LRU - 8-way'
+  'Random8WayConfig|Baseline - Random - 8-way'
   'LinRegMcfFrequencyInt8Config|MCF frequency-only model - int8 - 8-way'
   'LinRegMcfFrequencyFp32Config|MCF frequency-only model - fp32 - 8-way'
 )

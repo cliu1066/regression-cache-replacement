@@ -23,15 +23,15 @@ class LinReg8WayBaseConfig extends Config(
   new LargeL1Config)
 
 // Baselines
-class LinRegLru8WayConfig extends Config(
+class Lru8WayConfig extends Config(
   new WithDCachePolicyExact("lru") ++ 
   new LinReg8WayBaseConfig)
 
-class LinRegExactLru8WayConfig extends Config(
+class ExactLru8WayConfig extends Config(
   new WithDCachePolicyExact("lru-exact") ++ 
   new LinReg8WayBaseConfig)
 
-class LinRegRandom8WayConfig extends Config(
+class Random8WayConfig extends Config(
   new WithDCachePolicyExact("random") ++ 
   new LinReg8WayBaseConfig)
 
@@ -57,18 +57,18 @@ class LinRegMcfFrequencyFp32Config extends Config(
 
 
 // Polynomial approximations
-class LinRegMixedPolyApproxInt8Config extends Config(
+class MixedPolyApproxInt8Config extends Config(
   new WithDCachePolicyExact("linreg_mixed_poly_approx-int8") ++ 
   new LinReg8WayBaseConfig)
 
-class LinRegMixedPolyApproxFp32Config extends Config(
+class MixedPolyApproxFp32Config extends Config(
   new WithDCachePolicyExact("linreg_mixed_poly_approx-fp32") ++ 
   new LinReg8WayBaseConfig)
 
-class LinRegMcfPolyApproxInt8Config   extends Config(
+class McfPolyApproxInt8Config extends Config(
   new WithDCachePolicyExact("linreg_mcf_poly_approx-int8") ++ 
   new LinReg8WayBaseConfig)
 
-class LinRegMcfPolyApproxFp32Config   extends Config(
+class McfPolyApproxFp32Config extends Config(
   new WithDCachePolicyExact("linreg_mcf_poly_approx-fp32") ++ 
   new LinReg8WayBaseConfig)

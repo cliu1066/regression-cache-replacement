@@ -19,13 +19,13 @@ The linreg configs in `patches/linreg-replacement/LinRegConfigs.scala` all use a
 
 | Config | Policy string | Notes |
 |---|---|---|
-| `LinRegLru8WayConfig` | `lru` | Baseline |
-| `LinRegExactLru8WayConfig` | `lru-exact` | Must match `LinRegLru8WayConfig` exactly |
-| `LinRegRandom8WayConfig` | `random` | Baseline |
-| `LinReg5RawInt8EightWayConfig` / `...Fp32...` | `linreg5raw-int8` / `-fp32` | Five-feature model, scaler folded in, evicts highest score |
+| `Lru8WayConfig` | `lru` | Baseline |
+| `ExactLru8WayConfig` | `lru-exact` | Must match `Lru8WayConfig` exactly |
+| `Random8WayConfig` | `random` | Baseline |
+| `LinReg5RawInt8EightWayConfig` / `...Fp32...` | `linreg5raw-int8` / `-fp32` | Five-feature model, raw weights, evicts highest score |
 | `LinRegMcfFrequencyInt8Config` / `...Fp32...` | `linreg_mcf_frequency-int8` / `-fp32` | mcf-trained, frequency only |
-| `LinRegMixedPolyApproxInt8Config` / `...Fp32...` | `linreg_mixed_poly_approx-int8` / `-fp32` | Degree-2 polynomial (approximation) |
-| `LinRegMcfPolyApproxInt8Config` / `...Fp32...` | `linreg_mcf_poly_approx-int8` / `-fp32` | Degree-2 polynomial, mcf-trained (approximation) |
+| `MixedPolyApproxInt8Config` / `...Fp32...` | `linreg_mixed_poly_approx-int8` / `-fp32` | Degree-2 polynomial (approximation) |
+| `McfPolyApproxInt8Config` / `...Fp32...` | `linreg_mcf_poly_approx-int8` / `-fp32` | Degree-2 polynomial, mcf-trained (approximation) |
 
 Policy strings have the form `<model>-int8` or `<model>-fp32`. Models are defined in `LinRegWeights.scala`.
 
@@ -108,7 +108,7 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    ```
    Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something.
 
-6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
+6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU, Random and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
 
 ## Changing weights or adding a model
 Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and list it in `models`; weights must be on raw, unscaled feature values), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.

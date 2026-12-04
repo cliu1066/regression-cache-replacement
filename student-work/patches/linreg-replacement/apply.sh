@@ -15,7 +15,7 @@ Usage:
   bash apply.sh                                Install the policy as before
   bash apply.sh --run-all [PROGRAM.riscv]       Run all 11 configs with labeled logs
   bash apply.sh --run-polynomial [PROGRAM.riscv] Run only the four polynomial approximations
-  bash apply.sh --run-standardization [PROGRAM.riscv] LRU vs linreg5raw (int8, fp32)
+  bash apply.sh --run-standardization [PROGRAM.riscv] LRU, Random vs linreg5raw (int8, fp32)
   bash apply.sh --build-benchmark SOURCE.c [OUTPUT.riscv]
   bash apply.sh --generated-dir DIRECTORY      Install an exported model registry
 
@@ -114,25 +114,26 @@ run_models() {
   fi
 
   local -a runs=(
-    'LinRegMixedPolyApproxInt8Config|APPROXIMATION - mixed polynomial - five printed terms - int8'
-    'LinRegMixedPolyApproxFp32Config|APPROXIMATION - mixed polynomial - five printed terms - fp32'
-    'LinRegMcfPolyApproxInt8Config|APPROXIMATION - MCF polynomial - two printed terms - int8'
-    'LinRegMcfPolyApproxFp32Config|APPROXIMATION - MCF polynomial - two printed terms - fp32'
+    'MixedPolyApproxInt8Config|APPROXIMATION - mixed polynomial - five printed terms - int8'
+    'MixedPolyApproxFp32Config|APPROXIMATION - mixed polynomial - five printed terms - fp32'
+    'McfPolyApproxInt8Config|APPROXIMATION - MCF polynomial - two printed terms - int8'
+    'McfPolyApproxFp32Config|APPROXIMATION - MCF polynomial - two printed terms - fp32'
   )
   if [[ "$group" == standardization ]]; then
     runs=(
-      'LinRegLru8WayConfig|Baseline - true LRU - eight-way'
-      'LinReg5RawInt8EightWayConfig|Five-feature model, standardized, evict highest - int8 - eight-way'
-      'LinReg5RawFp32EightWayConfig|Five-feature model, standardized, evict highest - fp32 - eight-way'
+      'Lru8WayConfig|Baseline - true LRU - eight-way'
+      'Random8WayConfig|Baseline - Random - eight-way'
+      'LinReg5RawInt8EightWayConfig|Five-feature model, raw weights, evict highest - int8 - eight-way'
+      'LinReg5RawFp32EightWayConfig|Five-feature model, raw weights, evict highest - fp32 - eight-way'
     )
   fi
   if [[ "$group" == all ]]; then
     runs=(
-      'LinRegLru8WayConfig|Baseline - true LRU - eight-way'
-      'LinRegExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
-      'LinRegRandom8WayConfig|Baseline - Random - eight-way'
-      'LinReg5RawInt8EightWayConfig|Five-feature model, standardized, evict highest - int8 - eight-way'
-      'LinReg5RawFp32EightWayConfig|Five-feature model, standardized, evict highest - fp32 - eight-way'
+      'Lru8WayConfig|Baseline - true LRU - eight-way'
+      'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
+      'Random8WayConfig|Baseline - Random - eight-way'
+      'LinReg5RawInt8EightWayConfig|Five-feature model, raw weights, evict highest - int8 - eight-way'
+      'LinReg5RawFp32EightWayConfig|Five-feature model, raw weights, evict highest - fp32 - eight-way'
       'LinRegMcfFrequencyInt8Config|MCF frequency-only model - int8 - eight-way'
       'LinRegMcfFrequencyFp32Config|MCF frequency-only model - fp32 - eight-way'
       "${runs[@]}"
