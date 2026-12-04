@@ -2,55 +2,25 @@ package freechips.rocketchip.util
 
 /** Trained models for LinRegReplacement. Policy string: "<name>-int8" or "<name>-fp32".
   *
-  * The hardware scores raw counter values. The notebook trains on
-  * StandardScaler features z = (x - mean) / scale, so
-  *   w * z = (w / scale) * x - w * mean / scale.
-  * The second part is the same for every way in a set and cannot change the
-  * victim, so a standardized weight becomes the raw weight w / scale (see
-  * `fromStandardized`). That costs no hardware, only the constants change.
+  * Raw/unscaled weights for hardware counters
   */
 object LinRegWeights {
 
-  // StandardScaler from training notebook's cross-workload cell
-  val featureMean: Map[String, Double] = Map(
-    "recency"      -> 248.86447355729396,
-    "frequency"    -> 0.28400774620542285,
-    "age"          -> 249.28707178842868,
-    "lru_rank"     -> 3.5,
-    "last_reuse"   -> 254.96678554734163,
-    "set_pressure" -> 14.703940127668941)
-  val featureScale: Map[String, Double] = Map(
-    "recency"      -> 36.30485816084995,
-    "frequency"    -> 0.4901663096305248,
-    "age"          -> 35.3941993577958,
-    "lru_rank"     -> 2.29128784747792,
-    "last_reuse"   -> 2.1739069670307183,
-    "set_pressure" -> 1.2018949401577046)
-
-  // Standardized weights on single features -> raw weights (w / scale).
-  def fromStandardized(stdTerms: Seq[(String, Double)]): Seq[(String, Double)] =
-    stdTerms.map { case (feature, w) =>
-      val scale = featureScale.getOrElse(feature,
-        throw new IllegalArgumentException(s"no StandardScaler scale_ for '$feature'"))
-      require(scale > 0, s"scale_ for '$feature' must be > 0")
-      feature -> w / scale
-    }
-
   // ---------------------------------------------------------------------------
-  // 5 feature cross-workload model (alpha = 0.01, intercept 12.698670, dropped).
+  // 5 feature cross-workload model, raw (unscaled) weights.
   // The target is log2(future_reuse + 1), the predicted time to the next use,
   // so the way with the HIGHEST score is evicted (Belady).
-  // Raw weights: frequency +0.590157, age -0.000538, lru_rank -0.143643,
-  // last_reuse +0.010527, set_pressure +0.053780 (constant per set, dropped).
+  // Intercept +9.693023 and recency (-0) are dropped: the intercept is the same
+  // for every way, and set_pressure is constant per set (dropped in hardware).
   // int8: frequency 127, lru_rank -31, last_reuse 2; age rounds to 0.
   lazy val linreg5raw = LinRegModel(
     name  = "linreg5raw",
-    terms = fromStandardized(Seq(
-      "frequency"    ->  0.289275,
-      "age"          -> -0.019032,
-      "lru_rank"     -> -0.329128,
-      "last_reuse"   ->  0.022885,
-      "set_pressure" ->  0.064638)),
+    terms = Seq(
+      "frequency"    ->  0.59015586268346587,
+      "age"          -> -0.00053772413093836297,
+      "lru_rank"     -> -0.14364305562838717,
+      "last_reuse"   ->  0.010527064924660679,
+      "set_pressure" ->  0.053780466216022359),
     evictHighest = true)
 
   // ---------------------------------------------------------------------------

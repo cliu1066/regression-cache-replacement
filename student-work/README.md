@@ -49,7 +49,7 @@ A model is a list of terms with weights on raw hardware values: `score = sum(w_t
 | `last_reuse` | 0-255 | Set accesses between the line's last two touches (255 = none yet) |
 | `set_pressure` | 0-15 | Per set: misses in the current 256-access window (tumbling window) |
 
-`linreg5raw` uses the notebook's cross-workload Lasso weights (alpha 0.01). They were trained on StandardScaler features, so `LinRegWeights.fromStandardized` divides each weight by the scaler's `scale_` to get raw-value weights. The target is the predicted time to the next use, so the highest score is evicted.
+`linreg5raw` uses the notebook's cross-workload Lasso weights (alpha 0.01). They are the raw (unscaled) weights exported from the notebook, so they apply directly to the hardware counter values. The target is the predicted time to the next use, so the highest score is evicted.
 
 | Feature | Trained (standardized) | scale_ | Raw weight | int8 |
 |---|---:|---:|---:|---:|
@@ -111,7 +111,7 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
 6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
 
 ## Changing weights or adding a model
-Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and list it in `models`; use `fromStandardized` for weights trained on StandardScaler features), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.
+Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and list it in `models`; weights must be on raw, unscaled feature values), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.
 
 ## Troubleshooting
 - **Config not found**: rerun `apply.sh` (the symlink is lost on container exit), then `make find-configs`.

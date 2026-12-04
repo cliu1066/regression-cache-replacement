@@ -36,7 +36,7 @@ class LinRegRandom8WayConfig extends Config(
   new LinReg8WayBaseConfig)
 
 
-// 5 feature LinReg, scaler folded into the weights, evicts highest score
+// 5 feature LinReg, raw (unscaled) weights, evicts highest score
 class LinReg5RawInt8EightWayConfig extends Config(
   new WithDCachePolicyExact("linreg5raw-int8") ++ 
   new LinReg8WayBaseConfig)
