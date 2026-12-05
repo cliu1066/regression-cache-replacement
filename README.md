@@ -1,7 +1,7 @@
 # Linear Regression Cache Replacement (ECE 562)
 
 Implements a regression-based L1 D$ replacement policy on Rocket (Chipyard), compared against LRU and Random.
-See benchmark testing results under `student-work/results/unstandardized_evicthighest`
+All results (LRU, Random, LinRegMixed, LinRegMcf, PolyMixed, PolyMcf) under `student-work/results`.
 
 ## What's new
 
