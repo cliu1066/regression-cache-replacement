@@ -1,0 +1,9 @@
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235713      57295      12258       4098       4096       4128       8194      12307          2         67
+vfilter        522459     139795       7938       8192          0      15103          3          0          2      15810
+downscale      456371     106002      11298      15625       7812       7906          2      23860          3       1007
+bgmodel         99715      44372       5128       4608          0       4342          2          0          2       2629
+detect         602002     426156      65568      65536          0      32780         34          0          3        406
+CHECKSUM,16354626226523808691
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.LinRegMcfInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
