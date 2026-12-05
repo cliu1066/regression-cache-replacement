@@ -1,7 +1,0 @@
-config,label,status
-"LinRegLru8WayConfig","Baseline - true LRU - 8-way","completed"
-" - 8-way","","build_failed"
-"BatchLinReg2Int8Config","Original two-feature model - int8 - 8-way","completed"
-"re model - int8 - 8-way","","build_failed"
-"BatchLinReg5Fp32Config","Original five-feature model - fp32 - 8-way","completed"
-" frequency-only model - fp32 - 8-way","","build_failed"
