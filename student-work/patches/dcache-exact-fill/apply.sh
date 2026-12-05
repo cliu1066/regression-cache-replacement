@@ -1,7 +1,7 @@
 #!/bin/bash
 # Apply the dcache-exact-fill patch to this container's rocket-chip.
 # Safe to run more than once. /workspace/chipyard is reset whenever the container
-# exits, so run this at the start of every session. linreg-replacement/apply.sh
+# exits, so run this at the start of every session. reg-replacement/apply.sh
 # runs it for you.
 set -euo pipefail
 
@@ -20,7 +20,7 @@ else
 fi
 
 # Register "lru-exact" in ReplacementPolicy.fromString. This is done with sed
-# rather than in the patch so it does not conflict with linreg-replacement/apply.sh,
+# rather than in the patch so it does not conflict with reg-replacement/apply.sh,
 # which edits the same match statement.
 if grep -q '"lru-exact"' "$REPL"; then
     echo "[exact-fill] lru-exact already registered"

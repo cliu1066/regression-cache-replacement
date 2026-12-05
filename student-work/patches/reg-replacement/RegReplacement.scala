@@ -8,8 +8,7 @@ import chisel3.util._
   * A model is a list of terms, each with a weight on RAW hardware values:
   *   score(way) = sum_t  w_t * term_t(way)
   * A term is one feature ("frequency") or the product of two ("frequency lru_rank").
-  * Models live in LinRegWeights.scala; standardized notebook weights are
-  * converted to raw weights there.
+  * Models and raw weights live in RegWeights.scala.
   *
   * Victim: an invalid (never filled) way if there is one, lowest index first;
   * otherwise the way with the highest score (evictHighest) or the lowest.
@@ -39,7 +38,7 @@ import chisel3.util._
   *          wider products convert to fp32 and multiply. Products are added
   *          left to right and ways compared with HardFloat comparators.
   */
-case class LinRegModel(
+case class RegModel(
     name: String,
     terms: Seq[(String, Double)],   // (term, weight on raw values)
     evictHighest: Boolean) {
@@ -47,13 +46,13 @@ case class LinRegModel(
   require(terms.map(_._1).distinct.size == terms.size, s"$name: duplicate terms")
   require(terms.forall { case (_, w) => !w.isNaN && !w.isInfinite && !w.toFloat.isInfinite },
     s"$name: weights must be finite")
-  terms.foreach { case (t, _) => LinRegReplacement.factors(t) }   // validates term names
+  terms.foreach { case (t, _) => RegReplacement.factors(t) }   // validates term names
 }
 
-class LinRegReplacement(n_ways: Int, val model: LinRegModel, val fp32: Boolean)
+class RegReplacement(n_ways: Int, val model: RegModel, val fp32: Boolean)
     extends ReplacementPolicy with FillAwareReplacement {
-  require(n_ways > 1 && isPow2(n_ways), "LinRegReplacement needs a power-of-two number of ways > 1")
-  import LinRegReplacement._
+  require(n_ways > 1 && isPow2(n_ways), "RegReplacement needs a power-of-two number of ways > 1")
+  import RegReplacement._
 
   // ------------------------------------------------------------ the model
   // Terms that can change the victim, with their weights.
@@ -240,16 +239,16 @@ class LinRegReplacement(n_ways: Int, val model: LinRegModel, val fp32: Boolean)
   def miss = {}
   def hit  = {}
 
-  println(s"[LinRegReplacement] ${model.name}-${if (fp32) "fp32" else "int8"}: $n_ways ways, $nBits state bits/set, " +
+  println(s"[RegReplacement] ${model.name}-${if (fp32) "fp32" else "int8"}: $n_ways ways, $nBits state bits/set, " +
     s"evict ${if (model.evictHighest) "highest" else "lowest"}, terms " +
     termNames.zip(if (fp32) fp32Weights.map(_.toString) else int8Weights.map(_.toString))
       .map { case (t, w) => s"$t=$w" }.mkString(", "))
   model.terms.map(_._1).filterNot(termNames.contains).foreach { t =>
-    println(s"[LinRegReplacement]   dropped term '$t' (zero weight, rounds to 0 in int8, or set_pressure only)")
+    println(s"[RegReplacement]   dropped term '$t' (zero weight, rounds to 0 in int8, or set_pressure only)")
   }
 }
 
-object LinRegReplacement {
+object RegReplacement {
   val features   = Set("recency", "frequency", "age", "lru_rank", "last_reuse", "set_pressure")
   val freqBits   = 4   // frequency: 0-15
   val timeBits   = 8   // recency/idle, age, last_reuse: 0-255
@@ -272,19 +271,26 @@ object LinRegReplacement {
   }
 
   /** int8 weight: scaled so the model's largest varying |w| is 127. */
-  def int8(w: Double, model: LinRegModel): Int = {
+  def int8(w: Double, model: RegModel): Int = {
     val varying = model.terms.filterNot { case (t, _) => factors(t).forall(_ == "set_pressure") }.map(_._2)
     math.round(w / varying.map(math.abs).max * 127.0).toInt
   }
 
-  /** Policy strings: "<model>-int8" or "<model>-fp32", e.g. "linreg5raw-int8".
-    * Models are defined in LinRegWeights.scala. */
-  def fromString(s: String, n_ways: Int): LinRegReplacement = {
+  /** True if `s` is "<model>-int8" or "<model>-fp32" for a model in
+    * RegWeights. Replacement.fromString uses this to route the policy here. */
+  def handles(s: String): Boolean = {
+    val i = s.lastIndexOf('-')
+    i > 0 && Set("int8", "fp32")(s.drop(i + 1)) && RegWeights.has(s.take(i))
+  }
+
+  /** Policy strings: "<model>-int8" or "<model>-fp32", e.g. "linregmixed-int8".
+    * Models are defined in RegWeights.scala. */
+  def fromString(s: String, n_ways: Int): RegReplacement = {
     val i = s.lastIndexOf('-')
     require(i > 0, s"policy '$s': expected <model>-int8 or <model>-fp32")
     val (name, arith) = (s.take(i), s.drop(i + 1))
     require(arith == "int8" || arith == "fp32", s"policy '$s': precision must be int8 or fp32")
-    new LinRegReplacement(n_ways, LinRegWeights.model(name), fp32 = arith == "fp32")
+    new RegReplacement(n_ways, RegWeights.model(name), fp32 = arith == "fp32")
   }
 
   private def fit(v: UInt, bits: Int): UInt = if (v.getWidth >= bits) v(bits - 1, 0) else v.pad(bits)
