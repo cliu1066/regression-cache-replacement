@@ -1,0 +1,96 @@
+
+========== Linear, DPC-3 stream/numeric group, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: Dpc3StreamInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235730      57295      12258       4098       4096       4126       8194      12309          2         67
+vfilter        452061     139795       7938       8192          0      18631          3          0          2      11006
+downscale      444776     106002      11298      15625       7812       7895          2      23462          3        171
+bgmodel        110736      44372       5128       4608          0       4342          2          0          2       3406
+detect         593590     426156      65568      65536          0      32772         34          0          3         43
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3StreamInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 stream/numeric group, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: Dpc3StreamFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235745      57295      12258       4098       4096       4130       8194      12308          2         67
+vfilter        453478     139795       7938       8192          0      18536          3          0          2      11117
+downscale      444740     106002      11298      15625       7812       7894          2      23462          3        171
+bgmodel        110579      44372       5128       4608          0       4342          2          0          2       3395
+detect         593627     426156      65568      65536          0      32772         34          0          3         44
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3StreamFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 irregular group, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: Dpc3IrregInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           233688      57295      12258       4098       4096       4126       8194      12313          2          0
+vfilter        171680     139795       7938       8192          0       8078          3          0          2        319
+downscale      441352     106002      11298      15625       7812       7830          2      23478          3          9
+bgmodel        112252      44372       5128       4608          0       4342          2          0          2       3341
+detect         593320     426156      65568      65536          0      32767         34          0          3         15
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3IrregInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 irregular group, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: Dpc3IrregFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           233688      57295      12258       4098       4096       4126       8194      12313          2          0
+vfilter        167423     139795       7938       8192          0       7853          3          0          2        142
+downscale      441307     106002      11298      15625       7812       7831          2      23472          3          9
+bgmodel        112578      44372       5128       4608          0       4342          2          0          2       3373
+detect         593296     426156      65568      65536          0      32767         34          0          3         14
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3IrregFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 branchy group, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: Dpc3BranchInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           236545      57295      12258       4098       4096       4223       8194      12452          2         46
+vfilter        165789     139795       7938       8192          0       7752          3          0          2         49
+downscale      441714     106002      11298      15625       7812       7819          2      23496          3         16
+bgmodel        105542      44372       5128       4608          0       4342          2          0          2       2874
+detect         593386     426156      65568      65536          0      32767         34          0          3         18
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3BranchInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 branchy group, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: Dpc3BranchFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           236545      57295      12258       4098       4096       4223       8194      12452          2         46
+vfilter        165730     139795       7938       8192          0       7753          3          0          2         47
+downscale      441664     106002      11298      15625       7812       7823          2      23490          3         16
+bgmodel        103647      44372       5128       4608          0       4342          2          0          2       2704
+detect         603637     426156      65568      65536          0      32772         34          0          3        406
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3BranchFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

@@ -1,0 +1,7 @@
+config,label,status,exit_code
+"Dpc3StreamInt8Config","Linear, DPC-3 stream/numeric group, raw weights, evict highest - int8 - eight-way","completed",0
+"Dpc3StreamFp32Config","Linear, DPC-3 stream/numeric group, raw weights, evict highest - fp32 - eight-way","completed",0
+"Dpc3IrregInt8Config","Linear, DPC-3 irregular group, raw weights, evict highest - int8 - eight-way","completed",0
+"Dpc3IrregFp32Config","Linear, DPC-3 irregular group, raw weights, evict highest - fp32 - eight-way","completed",0
+"Dpc3BranchInt8Config","Linear, DPC-3 branchy group, raw weights, evict highest - int8 - eight-way","completed",0
+"Dpc3BranchFp32Config","Linear, DPC-3 branchy group, raw weights, evict highest - fp32 - eight-way","completed",0

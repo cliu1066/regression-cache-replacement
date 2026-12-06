@@ -1,0 +1,10 @@
+
+========== Sampler duel, LRU vs dpc3branch-int8, 2 shadow sets, 3-bit PSEL - eight-way ==========
+CONFIG: DuelBranchInt8N2Config
+BENCHMARK: /workspace/chipyard/.conda-env/riscv-tools/riscv64-unknown-elf/share/riscv-tests/benchmarks/rsort.riscv
+mcycle = 211244
+minstret = 171154
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.DuelBranchInt8N2Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

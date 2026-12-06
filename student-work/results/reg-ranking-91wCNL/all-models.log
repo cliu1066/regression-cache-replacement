@@ -1,0 +1,64 @@
+
+========== Per-set ranking, linear, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: RankLinInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           236431      57295      12258       4098       4096       4192       8194      12443          2         47
+vfilter        165733     139795       7938       8192          0       7740          3          0          2         47
+downscale      441699     106002      11298      15625       7812       7822          2      23490          3         16
+bgmodel        104335      44372       5128       4608          0       4342          2          0          2       2767
+detect         603715     426156      65568      65536          0      32771         34          0          3        404
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.RankLinInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Per-set ranking, linear, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: RankLinFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           236420      57295      12258       4098       4096       4213       8194      12440          2         46
+vfilter        165905     139795       7938       8192          0       7776          3          0          2         50
+downscale      441556     106002      11298      15625       7812       7828          2      23490          3         16
+bgmodel        104085      44372       5128       4608          0       4342          2          0          2       2749
+detect         603633     426156      65568      65536          0      32772         34          0          3        405
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.RankLinFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Per-set ranking, polynomial, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: RankPolyInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235767      57295      12258       4098       4096       4129       8194      12307          2         68
+vfilter        386826     139795       7938       8192          0      21307          3          0          2       6984
+downscale      442771     106002      11298      15625       7812       7852          2      23471          3         72
+bgmodel        120444      44372       5128       4608          0       4342          2          0          2       4106
+detect         592916     426156      65568      65536          0      32767         34          0          3         16
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.RankPolyInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Per-set ranking, polynomial, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: RankPolyFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235767      57295      12258       4098       4096       4129       8194      12307          2         68
+vfilter        402543     139795       7938       8192          0      20351          3          0          2       8063
+downscale      442771     106002      11298      15625       7812       7852          2      23471          3         72
+bgmodel        119550      44372       5128       4608          0       4342          2          0          2       4040
+detect         592916     426156      65568      65536          0      32767         34          0          3         16
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11736' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.RankPolyFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

@@ -1,0 +1,5 @@
+config,label,status,exit_code
+"Lru8WayConfig","Baseline - true LRU - eight-way","completed",0
+"Dpc3BranchInt8Config","Linear, DPC-3 branchy group, raw weights, evict highest - int8 - eight-way","completed",0
+"DuelBranchInt8N1Config","Sampler duel, LRU vs dpc3branch-int8, 1 shadow set, 3-bit PSEL - eight-way","completed",0
+"DuelBranchInt8N2Config","Sampler duel, LRU vs dpc3branch-int8, 2 shadow sets, 3-bit PSEL - eight-way","completed",0

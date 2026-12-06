@@ -1,0 +1,16 @@
+
+========== Linear, DPC-3 irregular group, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: Dpc3IrregFp32Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           233688      57295      12258       4098       4096       4126       8194      12313          2          0
+vfilter        167423     139795       7938       8192          0       7853          3          0          2        142
+downscale      441307     106002      11298      15625       7812       7831          2      23472          3          9
+bgmodel        112578      44372       5128       4608          0       4342          2          0          2       3373
+detect         593296     426156      65568      65536          0      32767         34          0          3         14
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11586' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3IrregFp32Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

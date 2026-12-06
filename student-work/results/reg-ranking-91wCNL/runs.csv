@@ -1,0 +1,5 @@
+config,label,status,exit_code
+"RankLinInt8Config","Per-set ranking, linear, raw weights, evict highest - int8 - eight-way","completed",0
+"RankLinFp32Config","Per-set ranking, linear, raw weights, evict highest - fp32 - eight-way","completed",0
+"RankPolyInt8Config","Per-set ranking, polynomial, raw weights, evict highest - int8 - eight-way","completed",0
+"RankPolyFp32Config","Per-set ranking, polynomial, raw weights, evict highest - fp32 - eight-way","completed",0

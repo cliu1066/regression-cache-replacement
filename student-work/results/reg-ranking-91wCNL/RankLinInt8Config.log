@@ -1,0 +1,16 @@
+
+========== Per-set ranking, linear, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: RankLinInt8Config
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           236431      57295      12258       4098       4096       4192       8194      12443          2         47
+vfilter        165733     139795       7938       8192          0       7740          3          0          2         47
+downscale      441699     106002      11298      15625       7812       7822          2      23490          3         16
+bgmodel        104335      44372       5128       4608          0       4342          2          0          2       2767
+detect         603715     426156      65568      65536          0      32771         34          0          3        404
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.RankLinInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
