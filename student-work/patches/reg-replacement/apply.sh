@@ -13,10 +13,11 @@ usage() {
   cat <<'HELP'
 Usage:
   bash apply.sh                                Install the policy
-  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly)
+  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly, ranking)
   bash apply.sh --run-baseline [PROGRAM.riscv] LRU, Random
   bash apply.sh --run-linreg   [PROGRAM.riscv] linregmixed, linregmcf (int8, fp32)
   bash apply.sh --run-poly     [PROGRAM.riscv] polymixed, polymcf (int8, fp32)
+  bash apply.sh --run-ranking  [PROGRAM.riscv] ranklin, rankpoly (int8, fp32)
 
 Default program: /workspace/output/isp_bench.riscv
 Results: /workspace/student-work/results/reg-<group>-<unique-id>/
@@ -111,14 +112,21 @@ run_models() {
     'PolyMcfInt8Config|Polynomial, mcf only, raw weights, evict highest - int8 - eight-way'
     'PolyMcfFp32Config|Polynomial, mcf only, raw weights, evict highest - fp32 - eight-way'
   )
+  local -a ranking=(
+    'RankLinInt8Config|Per-set ranking, linear, raw weights, evict highest - int8 - eight-way'
+    'RankLinFp32Config|Per-set ranking, linear, raw weights, evict highest - fp32 - eight-way'
+    'RankPolyInt8Config|Per-set ranking, polynomial, raw weights, evict highest - int8 - eight-way'
+    'RankPolyFp32Config|Per-set ranking, polynomial, raw weights, evict highest - fp32 - eight-way'
+  )
   local -a runs
   case "$group" in
     baseline) runs=("${baseline[@]}") ;;
     linreg)   runs=("${linreg[@]}") ;;
     poly)     runs=("${poly[@]}") ;;
+    ranking)  runs=("${ranking[@]}") ;;
     all)      runs=("${baseline[0]}"
                     'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
-                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}") ;;
+                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}") ;;
     *) echo "unknown group '$group'" >&2; return 2 ;;
   esac
 
@@ -181,7 +189,7 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-all|--run-baseline|--run-linreg|--run-poly)
+  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking)
     group=${1#--run-}
     shift
     [[ $# -le 1 ]] || { usage >&2; exit 2; }

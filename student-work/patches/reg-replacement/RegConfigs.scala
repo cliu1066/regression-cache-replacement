@@ -74,3 +74,23 @@ class PolyMcfInt8Config extends Config(
 class PolyMcfFp32Config extends Config(
   new WithDCachePolicyExact("polymcf-fp32") ++
   new Reg8WayBaseConfig)
+
+
+// Per-set ranking loss, linear, raw weights, evicts highest score
+class RankLinInt8Config extends Config(
+  new WithDCachePolicyExact("ranklin-int8") ++
+  new Reg8WayBaseConfig)
+
+class RankLinFp32Config extends Config(
+  new WithDCachePolicyExact("ranklin-fp32") ++
+  new Reg8WayBaseConfig)
+
+
+// Per-set ranking loss, degree-2 polynomial, raw weights, evicts highest score
+class RankPolyInt8Config extends Config(
+  new WithDCachePolicyExact("rankpoly-int8") ++
+  new Reg8WayBaseConfig)
+
+class RankPolyFp32Config extends Config(
+  new WithDCachePolicyExact("rankpoly-fp32") ++
+  new Reg8WayBaseConfig)

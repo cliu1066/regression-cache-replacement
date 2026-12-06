@@ -66,8 +66,42 @@ object RegWeights {
     evictHighest = true)
 
   // ---------------------------------------------------------------------------
+  // Per-set ranking models: trained with a pairwise ranking loss over the ways
+  // of each set instead of regression on log2(future_reuse + 1). Raw weights,
+  // no intercept, the HIGHEST score is evicted.
+
+  // Linear, L1 lambda 1e-5 (validation accuracy 91.60%).
+  // int8: frequency 127, lru_rank -10, last_reuse 3; recency and age round to 0.
+  lazy val ranklin = RegModel(
+    name  = "ranklin",
+    terms = Seq(
+      "recency"    ->  0.0012885651178707726,
+      "frequency"  ->  2.2824794060913725,
+      "age"        -> -0.0034885497860119015,
+      "lru_rank"   -> -0.17997498322968922,
+      "last_reuse" ->  0.047097685093712677),
+    evictHighest = true)
+
+  // Degree-2 polynomial, L1 lambda 1e-3 (validation accuracy 91.76%).
+  // int8: lru_rank -56, frequency^2 -127, frequency lru_rank 4,
+  // frequency set_pressure 42, lru_rank^2 8, lru_rank set_pressure -2;
+  // age and last_reuse^2 round to 0 (fp32 keeps them).
+  lazy val rankpoly = RegModel(
+    name  = "rankpoly",
+    terms = Seq(
+      "age"                    -> -5.3815271405565901e-05,
+      "lru_rank"               -> -0.31688499886458843,
+      "frequency^2"            -> -0.7192460139291611,
+      "frequency lru_rank"     ->  0.025343181245237458,
+      "frequency set_pressure" ->  0.23742777920648053,
+      "lru_rank^2"             ->  0.043982303960407768,
+      "lru_rank set_pressure"  -> -0.013910659984142822,
+      "last_reuse^2"           ->  8.3037407107940429e-05),
+    evictHighest = true)
+
+  // ---------------------------------------------------------------------------
   private lazy val models: Seq[RegModel] =
-    Seq(linregmixed, linregmcf, polymcf, polymixed)
+    Seq(linregmixed, linregmcf, polymcf, polymixed, ranklin, rankpoly)
 
   def has(name: String): Boolean = models.exists(_.name == name)
 
