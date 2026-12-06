@@ -1,0 +1,11 @@
+{
+  "executable_name": "champsim_l1d",
+  "block_size": 64,
+  "L1D": {
+    "sets": 32,
+    "ways": 8,
+    "replacement": "lru",
+    "prefetcher": "cache_logger",
+    "prefetch_activate": "LOAD,RFO,PREFETCH,WRITE"
+  }
+}

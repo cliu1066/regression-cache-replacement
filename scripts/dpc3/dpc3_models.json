@@ -1,0 +1,227 @@
+{
+  "_skipped_no_decisions": [
+    "400.perlbench-50B",
+    "403.gcc-48B",
+    "410.bwaves-945B"
+  ],
+  "dpc3stream": {
+    "tests": "vvadd, memcpy, mm, multiply: streaming/regular arrays, numeric reuse",
+    "benchmarks": [
+      "410.bwaves",
+      "433.milc",
+      "470.lbm",
+      "459.GemsFDTD"
+    ],
+    "segments": {
+      "410.bwaves": [
+        "410.bwaves-1963B",
+        "410.bwaves-2097B"
+      ],
+      "433.milc": [
+        "433.milc-127B",
+        "433.milc-274B",
+        "433.milc-337B"
+      ],
+      "470.lbm": [
+        "470.lbm-1274B"
+      ],
+      "459.GemsFDTD": [
+        "459.GemsFDTD-1169B",
+        "459.GemsFDTD-1211B",
+        "459.GemsFDTD-1320B",
+        "459.GemsFDTD-1418B",
+        "459.GemsFDTD-1491B",
+        "459.GemsFDTD-765B"
+      ]
+    },
+    "rows": 15753312,
+    "intercept": 13.080482928848731,
+    "weights": {
+      "recency": 0.001315494743399671,
+      "frequency": -0.10084707631092792,
+      "age": -0.0013529463705844083,
+      "lru_rank": -0.07589087624917594,
+      "last_reuse": 0.0016980075098670115,
+      "set_pressure": 0.03140729627922502
+    },
+    "int8": {
+      "recency": 2,
+      "frequency": -127,
+      "age": -2,
+      "lru_rank": -96,
+      "last_reuse": 2
+    },
+    "per_benchmark": {
+      "410.bwaves": {
+        "rows": 2972256,
+        "r2": -0.8154471809354225,
+        "victim_acc": null,
+        "lru_victim_acc": null,
+        "oracle_decisions": 0
+      },
+      "433.milc": {
+        "rows": 5486272,
+        "r2": 0.011195224062853115,
+        "victim_acc": null,
+        "lru_victim_acc": null,
+        "oracle_decisions": 0
+      },
+      "470.lbm": {
+        "rows": 3124552,
+        "r2": 0.04638405388995803,
+        "victim_acc": 0.9230769230769231,
+        "lru_victim_acc": 0.0,
+        "oracle_decisions": 13
+      },
+      "459.GemsFDTD": {
+        "rows": 4170232,
+        "r2": 0.021368927677788863,
+        "victim_acc": 0.2857142857142857,
+        "lru_victim_acc": 0.0,
+        "oracle_decisions": 7
+      }
+    }
+  },
+  "dpc3irreg": {
+    "tests": "spmv: irregular, data-dependent accesses",
+    "benchmarks": [
+      "429.mcf",
+      "445.gobmk",
+      "450.soplex"
+    ],
+    "segments": {
+      "429.mcf": [
+        "429.mcf-184B",
+        "429.mcf-192B",
+        "429.mcf-217B",
+        "429.mcf-22B",
+        "429.mcf-51B"
+      ],
+      "445.gobmk": [
+        "445.gobmk-17B",
+        "445.gobmk-2B",
+        "445.gobmk-30B",
+        "445.gobmk-36B"
+      ],
+      "450.soplex": [
+        "450.soplex-247B",
+        "450.soplex-92B"
+      ]
+    },
+    "rows": 30245840,
+    "intercept": 13.241929579154872,
+    "weights": {
+      "recency": 0.0010112144637642907,
+      "frequency": 0.06171053641562415,
+      "age": -0.0025433217551470233,
+      "lru_rank": -0.05606138425970331,
+      "last_reuse": 0.0009027925505701022,
+      "set_pressure": -0.027041176861739607
+    },
+    "int8": {
+      "recency": 2,
+      "frequency": 127,
+      "age": -5,
+      "lru_rank": -115,
+      "last_reuse": 2
+    },
+    "per_benchmark": {
+      "429.mcf": {
+        "rows": 24958600,
+        "r2": -0.11287586750073797,
+        "victim_acc": 0.0,
+        "lru_victim_acc": 0.0,
+        "oracle_decisions": 4
+      },
+      "445.gobmk": {
+        "rows": 32832,
+        "r2": -0.03768139505555723,
+        "victim_acc": 0.28205128205128205,
+        "lru_victim_acc": 0.15384615384615385,
+        "oracle_decisions": 39
+      },
+      "450.soplex": {
+        "rows": 5254408,
+        "r2": 0.0065301289109943594,
+        "victim_acc": 0.3443708609271523,
+        "lru_victim_acc": 0.1076158940397351,
+        "oracle_decisions": 604
+      }
+    }
+  },
+  "dpc3branch": {
+    "tests": "qsort, rsort: branching, comparisons, less-regular access",
+    "benchmarks": [
+      "403.gcc",
+      "400.perlbench",
+      "445.gobmk",
+      "450.soplex"
+    ],
+    "segments": {
+      "403.gcc": [
+        "403.gcc-16B",
+        "403.gcc-17B"
+      ],
+      "400.perlbench": [
+        "400.perlbench-41B"
+      ],
+      "445.gobmk": [
+        "445.gobmk-17B",
+        "445.gobmk-2B",
+        "445.gobmk-30B",
+        "445.gobmk-36B"
+      ],
+      "450.soplex": [
+        "450.soplex-247B",
+        "450.soplex-92B"
+      ]
+    },
+    "rows": 6842528,
+    "intercept": 13.17976253663711,
+    "weights": {
+      "recency": 0.00021944303373549968,
+      "frequency": 0.10089897417874756,
+      "age": -0.0010493608802549159,
+      "lru_rank": -0.07784447181561371,
+      "last_reuse": -0.00020904885288882714,
+      "set_pressure": -0.10065872306504328
+    },
+    "int8": {
+      "recency": 0,
+      "frequency": 127,
+      "age": -1,
+      "lru_rank": -98,
+      "last_reuse": 0
+    },
+    "per_benchmark": {
+      "403.gcc": {
+        "rows": 1414920,
+        "r2": 0.05329599544272923,
+        "victim_acc": 0.7134071340713407,
+        "lru_victim_acc": 0.00019086397760529329,
+        "oracle_decisions": 47154
+      },
+      "400.perlbench": {
+        "rows": 140368,
+        "r2": -0.05158413274461915,
+        "victim_acc": null,
+        "lru_victim_acc": null,
+        "oracle_decisions": 0
+      },
+      "445.gobmk": {
+        "rows": 32832,
+        "r2": -0.028895854435290635,
+        "victim_acc": 0.2564102564102564,
+        "lru_victim_acc": 0.15384615384615385,
+        "oracle_decisions": 39
+      },
+      "450.soplex": {
+        "rows": 5254408,
+        "r2": 0.001324655154259613,
+        "victim_acc": 0.36423841059602646,
+        "lru_victim_acc": 0.1076158940397351,
+        "oracle_decisions": 604
+      }
+    }
+  }
+}

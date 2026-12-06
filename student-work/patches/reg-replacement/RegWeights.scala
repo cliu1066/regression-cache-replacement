@@ -100,8 +100,64 @@ object RegWeights {
     evictHighest = true)
 
   // ---------------------------------------------------------------------------
+  // DPC-3 linear models, one per Chipyard test group (scripts/dpc3/).
+  // ChampSim LLC access logs (2048 sets x 8 ways, LRU, 1M warmup + 10M sim
+  // instructions per trace) replayed into eviction decisions; target
+  // log2(1 + future_reuse) capped at a 10,000-event horizon; OLS with every
+  // benchmark weighted equally. Raw (unscaled) weights; HIGHEST score is evicted.
+  // lru_rank uses the hardware convention (0 = most recently used).
+  // Traces with no evictions (400.perlbench-50B, 403.gcc-48B, 410.bwaves-945B)
+  // contribute no rows. Fit report: scripts/dpc3/dpc3_models.json.
+
+  // dpc3stream: vvadd, memcpy, mm, multiply: streaming/regular arrays, numeric reuse.
+  // Trained on 410.bwaves, 433.milc, 470.lbm, 459.GemsFDTD (segments: bwaves 2; milc 3; lbm 1; GemsFDTD 6).
+  // Intercept +13.080483 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 2, frequency -127, age -2, lru_rank -96, last_reuse 2.
+  lazy val dpc3stream = RegModel(
+    name  = "dpc3stream",
+    terms = Seq(
+      "recency"      ->  0.001315494743399671,
+      "frequency"    -> -0.10084707631092792,
+      "age"          -> -0.0013529463705844083,
+      "lru_rank"     -> -0.07589087624917594,
+      "last_reuse"   ->  0.0016980075098670115,
+      "set_pressure" ->  0.031407296279225019),
+    evictHighest = true)
+
+  // dpc3irreg: spmv: irregular, data-dependent accesses.
+  // Trained on 429.mcf, 445.gobmk, 450.soplex (segments: mcf 5; gobmk 4; soplex 2).
+  // Intercept +13.241930 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 2, frequency 127, age -5, lru_rank -115, last_reuse 2.
+  lazy val dpc3irreg = RegModel(
+    name  = "dpc3irreg",
+    terms = Seq(
+      "recency"      ->  0.0010112144637642907,
+      "frequency"    ->  0.06171053641562415,
+      "age"          -> -0.0025433217551470233,
+      "lru_rank"     -> -0.056061384259703313,
+      "last_reuse"   ->  0.00090279255057010223,
+      "set_pressure" -> -0.027041176861739607),
+    evictHighest = true)
+
+  // dpc3branch: qsort, rsort: branching, comparisons, less-regular access.
+  // Trained on 403.gcc, 400.perlbench, 445.gobmk, 450.soplex (segments: gcc 2; perlbench 1; gobmk 4; soplex 2).
+  // Intercept +13.179763 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 0, frequency 127, age -1, lru_rank -98, last_reuse 0; recency, last_reuse round to 0 (fp32 keeps them).
+  lazy val dpc3branch = RegModel(
+    name  = "dpc3branch",
+    terms = Seq(
+      "recency"      ->  0.00021944303373549968,
+      "frequency"    ->  0.10089897417874756,
+      "age"          -> -0.0010493608802549159,
+      "lru_rank"     -> -0.077844471815613714,
+      "last_reuse"   -> -0.00020904885288882714,
+      "set_pressure" -> -0.10065872306504328),
+    evictHighest = true)
+
+  // ---------------------------------------------------------------------------
   private lazy val models: Seq[RegModel] =
-    Seq(linregmixed, linregmcf, polymcf, polymixed, ranklin, rankpoly)
+    Seq(linregmixed, linregmcf, polymcf, polymixed, ranklin, rankpoly,
+        dpc3stream, dpc3irreg, dpc3branch)
 
   def has(name: String): Boolean = models.exists(_.name == name)
 

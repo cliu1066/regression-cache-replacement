@@ -1,0 +1,10 @@
+{
+  "block_size": 64,
+  "LLC": {
+    "sets": 2048,
+    "ways": 8,
+    "replacement": "lru",
+    "prefetcher": "llc_logger",
+    "prefetch_activate": "LOAD,RFO,PREFETCH,WRITE"
+  }
+}

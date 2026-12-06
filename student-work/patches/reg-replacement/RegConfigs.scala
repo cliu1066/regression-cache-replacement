@@ -94,3 +94,32 @@ class RankPolyInt8Config extends Config(
 class RankPolyFp32Config extends Config(
   new WithDCachePolicyExact("rankpoly-fp32") ++
   new Reg8WayBaseConfig)
+
+
+// Linear, DPC-3 trained per Chipyard test group, raw weights, evicts highest score
+// dpc3stream: vvadd, memcpy, mm, multiply  (bwaves, milc, lbm, GemsFDTD)
+class Dpc3StreamInt8Config extends Config(
+  new WithDCachePolicyExact("dpc3stream-int8") ++
+  new Reg8WayBaseConfig)
+
+class Dpc3StreamFp32Config extends Config(
+  new WithDCachePolicyExact("dpc3stream-fp32") ++
+  new Reg8WayBaseConfig)
+
+// dpc3irreg: spmv  (mcf, gobmk, soplex)
+class Dpc3IrregInt8Config extends Config(
+  new WithDCachePolicyExact("dpc3irreg-int8") ++
+  new Reg8WayBaseConfig)
+
+class Dpc3IrregFp32Config extends Config(
+  new WithDCachePolicyExact("dpc3irreg-fp32") ++
+  new Reg8WayBaseConfig)
+
+// dpc3branch: qsort, rsort  (gcc, perlbench, gobmk, soplex)
+class Dpc3BranchInt8Config extends Config(
+  new WithDCachePolicyExact("dpc3branch-int8") ++
+  new Reg8WayBaseConfig)
+
+class Dpc3BranchFp32Config extends Config(
+  new WithDCachePolicyExact("dpc3branch-fp32") ++
+  new Reg8WayBaseConfig)

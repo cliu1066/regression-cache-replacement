@@ -1,0 +1,25 @@
+diff --git a/inc/cache.h b/inc/cache.h
+index 07f98f44..e7bc9f1a 100644
+--- a/inc/cache.h
++++ b/inc/cache.h
+@@ -72,6 +72,7 @@ class CACHE : public champsim::operable
+     bool skip_fill;
+     bool is_translated;
+     bool translate_issued = false;
++    mutable bool pf_seen = false; // set once the prefetcher has seen this lookup (retried misses are not re-reported)
+ 
+     uint8_t asid[2] = {std::numeric_limits<uint8_t>::max(), std::numeric_limits<uint8_t>::max()};
+ 
+diff --git a/src/cache.cc b/src/cache.cc
+index 6b5cd82d..e22a06e5 100644
+--- a/src/cache.cc
++++ b/src/cache.cc
+@@ -261,7 +261,7 @@ bool CACHE::try_hit(const tag_lookup_type& handle_pkt)
+   }
+ 
+   auto metadata_thru = handle_pkt.pf_metadata;
+-  if (should_activate_prefetcher(handle_pkt)) {
++  if (should_activate_prefetcher(handle_pkt) && !std::exchange(handle_pkt.pf_seen, true)) {
+     metadata_thru = impl_prefetcher_cache_operate(module_address(handle_pkt), handle_pkt.ip, hit, useful_prefetch, handle_pkt.type, metadata_thru);
+   }
+ 

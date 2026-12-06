@@ -4,3 +4,14 @@
 .bloop/
 .bsp/
 .vscode/
+# DPC-3 traces and ChampSim outputs (large)
+data/
+
+# spike commit logs and isp_bench L1D traces (large)
+student-work/traces/
+
+__pycache__/
+
+*.snapshot
+*.build.log
+student-work/results/**/*.riscv
