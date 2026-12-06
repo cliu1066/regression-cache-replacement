@@ -8,18 +8,22 @@ CY=/workspace/chipyard
 RC="$CY/generators/rocket-chip"
 UTIL_DIR="$RC/src/main/scala/util"
 CONFIG_DIR="$CY/generators/chipyard/src/main/scala/config"
+DCACHE="$RC/src/main/scala/rocket/DCache.scala"
+DUEL_HOOK_KEY='SampledReplacement => d.observe'
+DUEL_HOOK='        r match { case d: freechips.rocketchip.util.SampledReplacement => d.observe(s2_repl_hit, s2_repl_idx, s2_req.addr(paddrBits-1, blockOffBits)); case _ => }  // reg-replacement duel'
 
 usage() {
   cat <<'HELP'
 Usage:
   bash apply.sh                                Install the policy
-  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly, ranking, dpc3, l1d)
+  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly, ranking, dpc3, l1d, duel)
   bash apply.sh --run-baseline [PROGRAM.riscv] LRU, Random
   bash apply.sh --run-linreg   [PROGRAM.riscv] linregmixed, linregmcf (int8, fp32)
   bash apply.sh --run-poly     [PROGRAM.riscv] polymixed, polymcf (int8, fp32)
   bash apply.sh --run-ranking  [PROGRAM.riscv] ranklin, rankpoly (int8, fp32)
   bash apply.sh --run-dpc3     [PROGRAM.riscv] dpc3stream, dpc3irreg, dpc3branch (int8, fp32)
   bash apply.sh --run-l1d      [PROGRAM.riscv] l1dstream, l1dirreg, l1dbranch (int8, fp32)
+  bash apply.sh --run-duel     [PROGRAM.riscv] LRU, dpc3branch-int8, sampler duel of the two (1 and 2 shadow sets)
 
 Default program: /workspace/output/isp_bench.riscv
 Results: /workspace/student-work/results/reg-<group>-<unique-id>/
@@ -33,7 +37,7 @@ load_environment() {
 
 validate_sources() {
   local file
-  for file in RegWeights.scala RegConfigs.scala; do
+  for file in RegReplacement.scala RegWeights.scala RegConfigs.scala RegDuel.scala; do
     [[ -f "$HERE/$file" ]] || { echo "Missing $HERE/$file" >&2; return 1; }
   done
 }
@@ -42,9 +46,21 @@ install_policy() {
   local replacement="$UTIL_DIR/Replacement.scala"
   validate_sources
 
+  # Take out the sampler hook first so the exact-fill patch's "already applied"
+  # check sees the file it expects, then put the hook back.
+  [[ -f "$DCACHE" ]] && sed -i "/$DUEL_HOOK_KEY/d" "$DCACHE"
+
   # Reuse the same exact-fill patch already supplied with the project.
   bash "$HERE/../dcache-exact-fill/apply.sh"
-  cp "$HERE/RegReplacement.scala" "$HERE/RegWeights.scala" "$UTIL_DIR/"
+  cp "$HERE/RegReplacement.scala" "$HERE/RegWeights.scala" "$HERE/RegDuel.scala" "$UTIL_DIR/"
+
+  # Sampler hook for duel policies: give a SampledReplacement the access that
+  # updates the replacement state (inside the exact-fill FillAwareReplacement case).
+  sed -i "/r.get_next_state_touch(s2_repl_state, s2_repl_touch_way, s2_repl_insert, s2_write)/i\\$DUEL_HOOK" "$DCACHE"
+  grep -q "$DUEL_HOOK_KEY" "$DCACHE" || {
+    echo "Could not add the duel sampler hook to $DCACHE" >&2
+    return 1
+  }
 
   # Remove files and dispatch lines left by an install from before the rename
   # (LinReg* names). Their duplicate config classes would break the build.
@@ -70,6 +86,8 @@ install_policy() {
 policy_is_installed() {
   cmp -s "$HERE/RegReplacement.scala" "$UTIL_DIR/RegReplacement.scala" &&
   cmp -s "$HERE/RegWeights.scala" "$UTIL_DIR/RegWeights.scala" &&
+  cmp -s "$HERE/RegDuel.scala" "$UTIL_DIR/RegDuel.scala" &&
+  [[ $(grep -c "$DUEL_HOOK_KEY" "$DCACHE") == 1 ]] &&
   cmp -s "$HERE/RegConfigs.scala" "$CONFIG_DIR/RegConfigs.scala" &&
   [[ -f "$UTIL_DIR/FillAwareReplacement.scala" ]] &&
   grep -qw 'RegReplacement.handles' "$UTIL_DIR/Replacement.scala" &&
@@ -136,6 +154,10 @@ run_models() {
     'L1dBranchInt8Config|Linear, L1D-matched DPC-3 branchy group - int8 - eight-way'
     'L1dBranchFp32Config|Linear, L1D-matched DPC-3 branchy group - fp32 - eight-way'
   )
+  local -a duel=(
+    'DuelBranchInt8N1Config|Sampler duel, LRU vs dpc3branch-int8, 1 shadow set, 3-bit PSEL - eight-way'
+    'DuelBranchInt8N2Config|Sampler duel, LRU vs dpc3branch-int8, 2 shadow sets, 3-bit PSEL - eight-way'
+  )
   local -a runs
   case "$group" in
     baseline) runs=("${baseline[@]}") ;;
@@ -144,9 +166,10 @@ run_models() {
     ranking)  runs=("${ranking[@]}") ;;
     dpc3)     runs=("${dpc3[@]}") ;;
     l1d)      runs=("${l1d[@]}") ;;
+    duel)     runs=("${baseline[0]}" "${dpc3[4]}" "${duel[@]}") ;;
     all)      runs=("${baseline[0]}"
                     'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
-                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}" "${dpc3[@]}" "${l1d[@]}") ;;
+                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}" "${dpc3[@]}" "${l1d[@]}" "${duel[@]}") ;;
     *) echo "unknown group '$group'" >&2; return 2 ;;
   esac
 
@@ -168,6 +191,7 @@ run_models() {
   cp "$HERE/RegReplacement.scala" "$out/RegReplacement.scala.snapshot"
   cp "$HERE/RegWeights.scala" "$out/RegWeights.scala.snapshot"
   cp "$HERE/RegConfigs.scala" "$out/RegConfigs.scala.snapshot"
+  cp "$HERE/RegDuel.scala" "$out/RegDuel.scala.snapshot"
   cp "$HERE/apply.sh" "$out/apply.sh.snapshot"
   cp "$benchmark" "$out/benchmark.riscv"
   printf 'Original benchmark: %s\n' "$benchmark" > "$out/benchmark.txt"
@@ -209,7 +233,7 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3|--run-l1d)
+  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3|--run-l1d|--run-duel)
     group=${1#--run-}
     shift
     [[ $# -le 1 ]] || { usage >&2; exit 2; }

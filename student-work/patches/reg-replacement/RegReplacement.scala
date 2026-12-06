@@ -154,7 +154,14 @@ class RegReplacement(n_ways: Int, val model: RegModel, val fp32: Boolean)
   private def termValue(term: String, w: Way, press: UInt): UInt =
     factors(term).map(feature(_, w, press)).reduce(_ * _)
 
-  def get_replace_way(state: UInt): UInt = {
+  def get_replace_way(state: UInt): UInt = modelVictim(state)
+
+  /** Ways holding a line (bit i = way i), from the per-way valid bits in `state`. */
+  protected def wayValid(state: UInt): UInt =
+    VecInit((0 until n_ways).map(unpackWay(state, _)("valid").asBool)).asUInt
+
+  /** Victim under the model: an empty way first (lowest index), else the best score. */
+  protected def modelVictim(state: UInt): UInt = {
     val ways   = (0 until n_ways).map(unpackWay(state, _))
     val press  = if (usePress) pressure(state) else 0.U
     val values = ways.map(w => termNames.map(termValue(_, w, press)))
@@ -163,8 +170,17 @@ class RegReplacement(n_ways: Int, val model: RegModel, val fp32: Boolean)
       if (fp32) pickWay(values.map(fp32Score), fp32Better)
       else      pickWay(values.map(int8Score), int8Better)
 
-    val empty = VecInit(ways.map(w => !w("valid").asBool)).asUInt
+    val empty = ~wayValid(state)
     Mux(empty.orR, PriorityEncoder(empty), scoredWay)
+  }
+
+  /** Victim under true LRU from the same state: an empty way first, else the way
+    * with lru_rank = ways - 1 (ranks are a permutation, so exactly one way). */
+  protected def lruVictim(state: UInt): UInt = {
+    val ways   = (0 until n_ways).map(unpackWay(state, _))
+    val oldest = VecInit(ways.map(_("rank") === (n_ways - 1).U)).asUInt
+    val empty  = ~wayValid(state)
+    Mux(empty.orR, PriorityEncoder(empty), OHToUInt(oldest))
   }
 
   /** Reduce (score, way index) pairs to the victim; `better(b, a)` says b wins. */
@@ -278,14 +294,30 @@ object RegReplacement {
 
   /** True if `s` is "<model>-int8" or "<model>-fp32" for a model in
     * RegWeights. Replacement.fromString uses this to route the policy here. */
-  def handles(s: String): Boolean = {
-    val i = s.lastIndexOf('-')
-    i > 0 && Set("int8", "fp32")(s.drop(i + 1)) && RegWeights.has(s.take(i))
+  def handles(s: String): Boolean = s match {
+    case DuelString(n, rest) => n.toInt >= 1 && handles(rest)
+    case _ =>
+      val i = s.lastIndexOf('-')
+      i > 0 && Set("int8", "fp32")(s.drop(i + 1)) && RegWeights.has(s.take(i))
   }
 
-  /** Policy strings: "<model>-int8" or "<model>-fp32", e.g. "linregmixed-int8".
-    * Models are defined in RegWeights.scala. */
-  def fromString(s: String, n_ways: Int): RegReplacement = {
+  /** "duel<n>-<model>-<int8|fp32>": sampler set dueling between true LRU and the
+    * model, n shadow sets per policy (see RegDuelReplacement). */
+  private val DuelString = """duel(\d+)-(.+)""".r
+  val duelPselBits = 3
+
+  /** Policy strings: "<model>-int8" or "<model>-fp32", e.g. "linregmixed-int8",
+    * or "duel<n>-<model>-int8|fp32". Models are defined in RegWeights.scala. */
+  def fromString(s: String, n_ways: Int): RegReplacement = s match {
+    case DuelString(n, rest) =>
+      val i = rest.lastIndexOf('-')
+      require(i > 0 && Set("int8", "fp32")(rest.drop(i + 1)), s"policy '$s': expected duel<n>-<model>-int8|fp32")
+      new RegDuelReplacement(n_ways, RegWeights.model(rest.take(i)), fp32 = rest.endsWith("-fp32"),
+        nShadow = n.toInt, pselBits = duelPselBits)
+    case _ => single(s, n_ways)
+  }
+
+  private def single(s: String, n_ways: Int): RegReplacement = {
     val i = s.lastIndexOf('-')
     require(i > 0, s"policy '$s': expected <model>-int8 or <model>-fp32")
     val (name, arith) = (s.take(i), s.drop(i + 1))

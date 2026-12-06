@@ -152,3 +152,15 @@ class L1dBranchInt8Config extends Config(
 class L1dBranchFp32Config extends Config(
   new WithDCachePolicyExact("l1dbranch-fp32") ++
   new Reg8WayBaseConfig)
+
+// ---------------------------------------------------------------------------
+// Sampler set dueling: true LRU vs dpc3branch-int8. All real sets follow the
+// policy whose shadow copies miss less (3-bit PSEL). N1 = 1 shadow set per
+// policy (set 0), N2 = 2 (sets 0 and 16). See RegDuel.scala.
+class DuelBranchInt8N1Config extends Config(
+  new WithDCachePolicyExact("duel1-dpc3branch-int8") ++
+  new Reg8WayBaseConfig)
+
+class DuelBranchInt8N2Config extends Config(
+  new WithDCachePolicyExact("duel2-dpc3branch-int8") ++
+  new Reg8WayBaseConfig)
