@@ -25,7 +25,7 @@ Usage:
   bash apply.sh --run-l1d      [PROGRAM.riscv] l1dstream, l1dirreg, l1dbranch (int8, fp32)
   bash apply.sh --run-duel     [PROGRAM.riscv] LRU, dpc3branch-int8, sampler duel of the two (1 and 2 shadow sets)
 
-Default program: /workspace/output/isp_bench.riscv
+Default program: /workspace/output/isp_bench.riscv (course benchmarks: /workspace/output/<name>.riscv, rebuilt automatically, e.g. rsort_bench)
 Results: /workspace/student-work/results/reg-<group>-<unique-id>/
 HELP
 }
@@ -98,18 +98,20 @@ run_models() {
   local group="$1"
   local benchmark="${2:-/workspace/output/isp_bench.riscv}"
   validate_sources
-  if [[ "$benchmark" != '/workspace/output/isp_bench.riscv' ]]; then
-    [[ -f "$benchmark" && -r "$benchmark" && -s "$benchmark" ]] || {
-      echo "Benchmark missing or unreadable: $benchmark" >&2
-      return 2
-    }
-    benchmark=$(realpath -- "$benchmark")
-  fi
+  # Resolve a relative path before load_environment changes directory.
+  [[ "$benchmark" == /* ]] || benchmark="$PWD/$benchmark"
   load_environment
 
-  if [[ "$benchmark" == '/workspace/output/isp_bench.riscv' ]]; then
+  # Course benchmarks (isp_bench, rsort_bench, ...) live in /workspace/output,
+  # which the container wipes: rebuild them before checking the file.
+  if [[ "$benchmark" == /workspace/output/* ]]; then
     make -C /workspace/course/benchmarks OUTDIR=/workspace/output < /dev/null
   fi
+  [[ -f "$benchmark" && -r "$benchmark" && -s "$benchmark" ]] || {
+    echo "Benchmark missing or unreadable: $benchmark" >&2
+    return 2
+  }
+  benchmark=$(realpath -- "$benchmark")
   if policy_is_installed; then
     echo '[reg] policy already matches; reusing installed sources'
   else
