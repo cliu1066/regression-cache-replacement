@@ -13,12 +13,13 @@ usage() {
   cat <<'HELP'
 Usage:
   bash apply.sh                                Install the policy
-  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly, ranking, dpc3)
+  bash apply.sh --run-all      [PROGRAM.riscv] Every config (baselines, exact LRU, linreg, poly, ranking, dpc3, l1d)
   bash apply.sh --run-baseline [PROGRAM.riscv] LRU, Random
   bash apply.sh --run-linreg   [PROGRAM.riscv] linregmixed, linregmcf (int8, fp32)
   bash apply.sh --run-poly     [PROGRAM.riscv] polymixed, polymcf (int8, fp32)
   bash apply.sh --run-ranking  [PROGRAM.riscv] ranklin, rankpoly (int8, fp32)
   bash apply.sh --run-dpc3     [PROGRAM.riscv] dpc3stream, dpc3irreg, dpc3branch (int8, fp32)
+  bash apply.sh --run-l1d      [PROGRAM.riscv] l1dstream, l1dirreg, l1dbranch (int8, fp32)
 
 Default program: /workspace/output/isp_bench.riscv
 Results: /workspace/student-work/results/reg-<group>-<unique-id>/
@@ -127,6 +128,14 @@ run_models() {
     'Dpc3BranchInt8Config|Linear, DPC-3 branchy group, raw weights, evict highest - int8 - eight-way'
     'Dpc3BranchFp32Config|Linear, DPC-3 branchy group, raw weights, evict highest - fp32 - eight-way'
   )
+  local -a l1d=(
+    'L1dStreamInt8Config|Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way'
+    'L1dStreamFp32Config|Linear, L1D-matched DPC-3 stream/numeric group - fp32 - eight-way'
+    'L1dIrregInt8Config|Linear, L1D-matched DPC-3 irregular group - int8 - eight-way'
+    'L1dIrregFp32Config|Linear, L1D-matched DPC-3 irregular group - fp32 - eight-way'
+    'L1dBranchInt8Config|Linear, L1D-matched DPC-3 branchy group - int8 - eight-way'
+    'L1dBranchFp32Config|Linear, L1D-matched DPC-3 branchy group - fp32 - eight-way'
+  )
   local -a runs
   case "$group" in
     baseline) runs=("${baseline[@]}") ;;
@@ -134,9 +143,10 @@ run_models() {
     poly)     runs=("${poly[@]}") ;;
     ranking)  runs=("${ranking[@]}") ;;
     dpc3)     runs=("${dpc3[@]}") ;;
+    l1d)      runs=("${l1d[@]}") ;;
     all)      runs=("${baseline[0]}"
                     'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
-                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}" "${dpc3[@]}") ;;
+                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}" "${dpc3[@]}" "${l1d[@]}") ;;
     *) echo "unknown group '$group'" >&2; return 2 ;;
   esac
 
@@ -199,7 +209,7 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3)
+  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3|--run-l1d)
     group=${1#--run-}
     shift
     [[ $# -le 1 ]] || { usage >&2; exit 2; }

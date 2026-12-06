@@ -123,3 +123,32 @@ class Dpc3BranchInt8Config extends Config(
 class Dpc3BranchFp32Config extends Config(
   new WithDCachePolicyExact("dpc3branch-fp32") ++
   new Reg8WayBaseConfig)
+
+
+// Linear, L1D-matched DPC-3 training (32 x 8, hardware-exact features), evicts highest score
+// l1dstream: vvadd, memcpy, mm, multiply
+class L1dStreamInt8Config extends Config(
+  new WithDCachePolicyExact("l1dstream-int8") ++
+  new Reg8WayBaseConfig)
+
+class L1dStreamFp32Config extends Config(
+  new WithDCachePolicyExact("l1dstream-fp32") ++
+  new Reg8WayBaseConfig)
+
+// l1dirreg: spmv
+class L1dIrregInt8Config extends Config(
+  new WithDCachePolicyExact("l1dirreg-int8") ++
+  new Reg8WayBaseConfig)
+
+class L1dIrregFp32Config extends Config(
+  new WithDCachePolicyExact("l1dirreg-fp32") ++
+  new Reg8WayBaseConfig)
+
+// l1dbranch: qsort, rsort
+class L1dBranchInt8Config extends Config(
+  new WithDCachePolicyExact("l1dbranch-int8") ++
+  new Reg8WayBaseConfig)
+
+class L1dBranchFp32Config extends Config(
+  new WithDCachePolicyExact("l1dbranch-fp32") ++
+  new Reg8WayBaseConfig)

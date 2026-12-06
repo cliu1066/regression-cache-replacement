@@ -155,9 +155,63 @@ object RegWeights {
     evictHighest = true)
 
   // ---------------------------------------------------------------------------
+  // L1D-matched DPC-3 linear models (scripts/dpc3/train_l1d.py). ChampSim L1D
+  // access logs at Rocket's geometry (32 sets x 8 ways, LRU, 1M warmup + 10M sim
+  // instructions per trace), replayed with RegReplacement's exact counter rules.
+  // Target log2(1 + set accesses to next use), capped at 1024; OLS with every
+  // benchmark weighted equally. Raw weights; HIGHEST score is evicted.
+  // Per-benchmark replay results for every model: scripts/dpc3/l1d_eval.md.
+
+  // l1dstream: vvadd, memcpy, mm, multiply. Trained on 410.bwaves, 433.milc, 470.lbm, 459.GemsFDTD.
+  // Replayed misses vs LRU on its training benchmarks (fp32): bwaves +5.2%; milc +0.1%; lbm +4.5%; GemsFDTD +4.2%.
+  // Intercept +7.164162 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 19, frequency 97, age -16, lru_rank 127, last_reuse -3.
+  lazy val l1dstream = RegModel(
+    name  = "l1dstream",
+    terms = Seq(
+      "recency"      ->  0.027869936236642075,
+      "frequency"    ->  0.13848246168934325,
+      "age"          -> -0.023405945098508268,
+      "lru_rank"     ->  0.18204344558190838,
+      "last_reuse"   -> -0.0047595751432065216,
+      "set_pressure" ->  0.036399298649442843),
+    evictHighest = true)
+
+  // l1dirreg: spmv. Trained on 429.mcf, 445.gobmk, 450.soplex.
+  // Replayed misses vs LRU on its training benchmarks (fp32): mcf -0.9%; gobmk +6.5%; soplex -0.1%.
+  // Intercept +7.635771 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 16, frequency 19, age -13, lru_rank 127, last_reuse 1.
+  lazy val l1dirreg = RegModel(
+    name  = "l1dirreg",
+    terms = Seq(
+      "recency"      ->  0.018104916401307299,
+      "frequency"    ->  0.021570134222273926,
+      "age"          -> -0.015053455453835747,
+      "lru_rank"     ->  0.14791447978392139,
+      "last_reuse"   ->  0.00070087541881503485,
+      "set_pressure" ->  0.031906152454319985),
+    evictHighest = true)
+
+  // l1dbranch: qsort, rsort. Trained on 403.gcc, 400.perlbench, 445.gobmk, 450.soplex.
+  // Replayed misses vs LRU on its training benchmarks (fp32): gcc -3.2%; perlbench -2.8%; gobmk +7.0%; soplex -0.1%.
+  // Intercept +7.650043 dropped; set_pressure is constant per set (dropped in hardware).
+  // int8: recency 15, frequency 49, age -14, lru_rank 127, last_reuse 0; last_reuse round to 0 (fp32 keeps them).
+  lazy val l1dbranch = RegModel(
+    name  = "l1dbranch",
+    terms = Seq(
+      "recency"      ->  0.018736555440935221,
+      "frequency"    ->  0.06041131479087939,
+      "age"          -> -0.017177706805983295,
+      "lru_rank"     ->  0.15550267622594419,
+      "last_reuse"   ->  0.00053054901407456785,
+      "set_pressure" -> -0.0057691889868132949),
+    evictHighest = true)
+
+  // ---------------------------------------------------------------------------
   private lazy val models: Seq[RegModel] =
     Seq(linregmixed, linregmcf, polymcf, polymixed, ranklin, rankpoly,
-        dpc3stream, dpc3irreg, dpc3branch)
+        dpc3stream, dpc3irreg, dpc3branch,
+        l1dstream, l1dirreg, l1dbranch)
 
   def has(name: String): Boolean = models.exists(_.name == name)
 
