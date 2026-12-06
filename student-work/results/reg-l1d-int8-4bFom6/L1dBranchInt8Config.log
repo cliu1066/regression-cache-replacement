@@ -1,0 +1,14 @@
+
+========== Linear, L1D-matched DPC-3 branchy group - int8 - eight-way ==========
+CONFIG: L1dBranchInt8Config
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163984      88604      23302      22789          0      19977       1796          0         10        267
+qsort          199764     123494      33567      26935          0      17116       5367          0          1          4
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dBranchInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

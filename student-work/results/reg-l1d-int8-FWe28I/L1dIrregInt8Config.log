@@ -1,0 +1,14 @@
+
+========== Linear, L1D-matched DPC-3 irregular group - int8 - eight-way ==========
+CONFIG: L1dIrregInt8Config
+BENCHMARK: /workspace/output/rsort_bench.riscv
+rsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         233437     183437       7697      35852          0       7686          7          0         15        868
+rsort          209122     171142       5649      33804          0       5666          7          0          0        679
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dIrregInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

@@ -1,0 +1,14 @@
+
+========== Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way ==========
+CONFIG: L1dStreamInt8Config
+BENCHMARK: /workspace/output/vvadd_bench.riscv
+vvadd_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup           3969       2414        301        600          0        299          4          0          2         37
+vvadd            3385       2414        301        600          0        299          4          0          1          0
+CHECKSUM,2187032836969144362
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dStreamInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

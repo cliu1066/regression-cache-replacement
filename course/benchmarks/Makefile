@@ -29,7 +29,7 @@ CFLAGS  := -std=gnu99 -O2 -Wall -Wextra -fno-common -fno-builtin-printf \
            -march=$(ARCH) -mabi=$(ABI) -mcmodel=$(CMODEL) -specs=$(SPECS)
 LDFLAGS := -static -T $(LDSCRIPT)
 
-BENCHES := isp_bench clamp8_test rsort_bench
+BENCHES := isp_bench clamp8_test rsort_bench qsort_bench memcpy_bench multiply_bench vvadd_bench
 
 ELFS  := $(addprefix $(OUTDIR)/,$(addsuffix .riscv,$(BENCHES)))
 DUMPS := $(addprefix $(OUTDIR)/,$(addsuffix .dump,$(BENCHES)))
@@ -45,8 +45,12 @@ $(OUTDIR):
 $(OUTDIR)/%.riscv: %.c metrics.h | $(OUTDIR)
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
 
-# rsort_bench also includes its data set.
+# The riscv-tests ports also include their data sets.
 $(OUTDIR)/rsort_bench.riscv: rsort_dataset.h
+$(OUTDIR)/qsort_bench.riscv: qsort_dataset.h
+$(OUTDIR)/memcpy_bench.riscv: memcpy_dataset.h
+$(OUTDIR)/multiply_bench.riscv: multiply_dataset.h
+$(OUTDIR)/vvadd_bench.riscv: vvadd_dataset.h
 
 $(OUTDIR)/%.dump: $(OUTDIR)/%.riscv
 	$(OBJDUMP) -D $< > $@

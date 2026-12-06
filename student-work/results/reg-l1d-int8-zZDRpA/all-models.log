@@ -1,0 +1,42 @@
+
+========== Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way ==========
+CONFIG: L1dStreamInt8Config
+BENCHMARK: /workspace/output/memcpy_bench.riscv
+memcpy_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup          19437       4798        260       2000          0        259          4          0          5        499
+memcpy          17373       4798        260       2000          0        258          4          0          0        499
+CHECKSUM,276285784850722585
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dStreamInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, L1D-matched DPC-3 irregular group - int8 - eight-way ==========
+CONFIG: L1dIrregInt8Config
+BENCHMARK: /workspace/output/memcpy_bench.riscv
+memcpy_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup          19548       4798        260       2000          0        259          4          0          5        502
+memcpy          17249       4798        260       2000          0        257          4          0          0        501
+CHECKSUM,276285784850722585
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dIrregInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, L1D-matched DPC-3 branchy group - int8 - eight-way ==========
+CONFIG: L1dBranchInt8Config
+BENCHMARK: /workspace/output/memcpy_bench.riscv
+memcpy_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup          19447       4798        260       2000          0        258          4          0          5        499
+memcpy          17288       4798        260       2000          0        258          4          0          0        499
+CHECKSUM,276285784850722585
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dBranchInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

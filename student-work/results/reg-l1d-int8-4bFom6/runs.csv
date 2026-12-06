@@ -1,0 +1,4 @@
+config,label,status,exit_code
+"L1dStreamInt8Config","Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way","completed",0
+"L1dIrregInt8Config","Linear, L1D-matched DPC-3 irregular group - int8 - eight-way","completed",0
+"L1dBranchInt8Config","Linear, L1D-matched DPC-3 branchy group - int8 - eight-way","completed",0

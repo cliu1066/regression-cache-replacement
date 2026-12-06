@@ -1,0 +1,5 @@
+config,label,status,exit_code
+"L1dStreamInt8Config","Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way","completed",0
+"L1dStreamFp32Config","Linear, L1D-matched DPC-3 stream/numeric group - fp32 - eight-way","completed",0
+"L1dIrregInt8Config","Linear, L1D-matched DPC-3 irregular group - int8 - eight-way","completed",0
+"L1dIrregFp32Config","Linear, L1D-matched DPC-3 irregular group - fp32 - eight-way","run_failed",130
