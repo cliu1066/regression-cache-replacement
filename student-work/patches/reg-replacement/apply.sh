@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# All commands for this policy live in the existing linreg patch directory.
+# All commands for this policy live in the reg-replacement patch directory.
 # Plain `bash apply.sh` retains the original install behavior.
 set -eo pipefail
 
@@ -15,11 +15,11 @@ SUITE_OUT=/workspace/output/workloads
 usage() {
   cat <<'HELP'
 Usage:
-  bash apply.sh                              Install the policy as before
-  bash apply.sh --run-all [PROGRAMS]         Run all 11 configs with labeled logs
-  bash apply.sh --run-polynomial [PROGRAMS]  Run only the four polynomial approximations
-  bash apply.sh --run-standardization [PROGRAMS]  LRU, Random vs linreg5raw (int8, fp32)
-  bash apply.sh --run-calibration [PROGRAMS] LRU and Random only (workload sizing)
+  bash apply.sh                              Install the policy
+  bash apply.sh --run-all      [PROGRAMS]    Every config (baselines, exact LRU, linreg, poly)
+  bash apply.sh --run-baseline [PROGRAMS]    LRU, Random (also used to size workloads)
+  bash apply.sh --run-linreg   [PROGRAMS]    linregmixed, linregmcf (int8, fp32)
+  bash apply.sh --run-poly     [PROGRAMS]    polymixed, polymcf (int8, fp32)
 
 PROGRAMS is zero or more .riscv files, and/or --workloads, which means
 isp_bench plus every binary of the workload suite in
@@ -33,7 +33,7 @@ Environment:
   SIM_TIMEOUT=D   kill a simulation after D (timeout(1) syntax, e.g. 4h)
   LOADMEM=0       load programs over TSI instead of preloading DRAM (slower)
 
-Results: /workspace/student-work/results/linreg-<group>-<unique-id>/
+Results: /workspace/student-work/results/reg-<group>-<unique-id>/
   one program:   <config>.log, runs.csv (same layout as before)
   several:       <benchmark>/<config>.log, runs.csv with a benchmark column
 Summarise with: python3 /workspace/student-work/benchmarks/scripts/parse_results.py <dir>
@@ -47,7 +47,7 @@ load_environment() {
 
 validate_sources() {
   local file
-  for file in LinRegWeights.scala LinRegConfigs.scala; do
+  for file in RegWeights.scala RegConfigs.scala; do
     [[ -f "$HERE/$file" ]] || { echo "Missing $HERE/$file" >&2; return 1; }
   done
 }
@@ -58,33 +58,36 @@ install_policy() {
 
   # Reuse the same exact-fill patch already supplied with the project.
   bash "$HERE/../dcache-exact-fill/apply.sh"
-  cp "$HERE/LinRegReplacement.scala" "$HERE/LinRegWeights.scala" "$UTIL_DIR/"
+  cp "$HERE/RegReplacement.scala" "$HERE/RegWeights.scala" "$UTIL_DIR/"
 
-  if ! grep -q 'LinRegReplacement.fromString' "$replacement"; then
-    sed -i '/def fromString/,/case t =>/{/case "lru" *=> new TrueLRU(n_ways)/a\    case r if r.startsWith("linreg") => LinRegReplacement.fromString(r, n_ways)
+  # Remove files and dispatch lines left by an install from before the rename
+  # (LinReg* names). Their duplicate config classes would break the build.
+  rm -f "$UTIL_DIR/LinRegReplacement.scala" "$UTIL_DIR/LinRegWeights.scala" \
+        "$CONFIG_DIR/LinRegConfigs.scala"
+  sed -i '/LinRegReplacement\.fromString/d' "$replacement"
+
+  # Route any "<model>-int8/-fp32" listed in RegWeights to RegReplacement.
+  if ! grep -qw 'RegReplacement.handles' "$replacement"; then
+    sed -i '/def fromString/,/case t =>/{/case "lru" *=> new TrueLRU(n_ways)/a\    case r if RegReplacement.handles(r) => RegReplacement.fromString(r, n_ways)
 }' "$replacement"
-    grep -q 'LinRegReplacement.fromString' "$replacement" || {
-      echo "Could not register the linreg policy in $replacement" >&2
+    grep -qw 'RegReplacement.handles' "$replacement" || {
+      echo "Could not register the reg policy in $replacement" >&2
       return 1
     }
   fi
 
-  # An older installer used a symlink. Remove the link before copying so the
-  # mounted source file is never overwritten through the destination link.
-  if [[ -L "$CONFIG_DIR/LinRegConfigs.scala" ]]; then
-    rm -f "$CONFIG_DIR/LinRegConfigs.scala"
-  fi
-  cp "$HERE/LinRegConfigs.scala" "$CONFIG_DIR/LinRegConfigs.scala"
+  cp "$HERE/RegConfigs.scala" "$CONFIG_DIR/RegConfigs.scala"
   rm -f "$CY/.classpath_cache/chipyard.jar"
-  echo '[linreg] installed the existing three Scala filenames; next build recompiles'
+  echo '[reg] installed RegReplacement, RegWeights and RegConfigs; next build recompiles'
 }
 
 policy_is_installed() {
-  cmp -s "$HERE/LinRegReplacement.scala" "$UTIL_DIR/LinRegReplacement.scala" &&
-  cmp -s "$HERE/LinRegWeights.scala" "$UTIL_DIR/LinRegWeights.scala" &&
-  cmp -s "$HERE/LinRegConfigs.scala" "$CONFIG_DIR/LinRegConfigs.scala" &&
+  cmp -s "$HERE/RegReplacement.scala" "$UTIL_DIR/RegReplacement.scala" &&
+  cmp -s "$HERE/RegWeights.scala" "$UTIL_DIR/RegWeights.scala" &&
+  cmp -s "$HERE/RegConfigs.scala" "$CONFIG_DIR/RegConfigs.scala" &&
   [[ -f "$UTIL_DIR/FillAwareReplacement.scala" ]] &&
-  grep -q 'LinRegReplacement.fromString' "$UTIL_DIR/Replacement.scala"
+  grep -qw 'RegReplacement.handles' "$UTIL_DIR/Replacement.scala" &&
+  [[ ! -e "$UTIL_DIR/LinRegReplacement.scala" && ! -e "$CONFIG_DIR/LinRegConfigs.scala" ]]
 }
 
 # Benchmark name for a program path: file name without .riscv.
@@ -180,66 +183,60 @@ run_models() {
   [[ ${#programs[@]} -gt 1 ]] && multi=1
 
   if policy_is_installed; then
-    echo '[linreg] policy already matches; reusing installed sources'
+    echo '[reg] policy already matches; reusing installed sources'
   else
     install_policy
   fi
 
-  local -a runs=(
-    'MixedPolyApproxInt8Config|APPROXIMATION - mixed polynomial - five printed terms - int8'
-    'MixedPolyApproxFp32Config|APPROXIMATION - mixed polynomial - five printed terms - fp32'
-    'McfPolyApproxInt8Config|APPROXIMATION - MCF polynomial - two printed terms - int8'
-    'McfPolyApproxFp32Config|APPROXIMATION - MCF polynomial - two printed terms - fp32'
+  local -a baseline=(
+    'Lru8WayConfig|Baseline - true LRU - eight-way'
+    'Random8WayConfig|Baseline - Random - eight-way'
   )
-  if [[ "$group" == standardization ]]; then
-    runs=(
-      'Lru8WayConfig|Baseline - true LRU - eight-way'
-      'Random8WayConfig|Baseline - Random - eight-way'
-      'LinReg5RawInt8EightWayConfig|Five-feature model, raw weights, evict highest - int8 - eight-way'
-      'LinReg5RawFp32EightWayConfig|Five-feature model, raw weights, evict highest - fp32 - eight-way'
-    )
-  fi
-  if [[ "$group" == calibration ]]; then
-    runs=(
-      'Lru8WayConfig|Baseline - true LRU - eight-way'
-      'Random8WayConfig|Baseline - Random - eight-way'
-    )
-  fi
-  if [[ "$group" == all ]]; then
-    runs=(
-      'Lru8WayConfig|Baseline - true LRU - eight-way'
-      'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
-      'Random8WayConfig|Baseline - Random - eight-way'
-      'LinReg5RawInt8EightWayConfig|Five-feature model, raw weights, evict highest - int8 - eight-way'
-      'LinReg5RawFp32EightWayConfig|Five-feature model, raw weights, evict highest - fp32 - eight-way'
-      'LinRegMcfFrequencyInt8Config|MCF frequency-only model - int8 - eight-way'
-      'LinRegMcfFrequencyFp32Config|MCF frequency-only model - fp32 - eight-way'
-      "${runs[@]}"
-    )
-  fi
+  local -a linreg=(
+    'LinRegMixedInt8Config|Linear, cross-workload, raw weights, evict highest - int8 - eight-way'
+    'LinRegMixedFp32Config|Linear, cross-workload, raw weights, evict highest - fp32 - eight-way'
+    'LinRegMcfInt8Config|Linear, mcf only, raw weights, evict highest - int8 - eight-way'
+    'LinRegMcfFp32Config|Linear, mcf only, raw weights, evict highest - fp32 - eight-way'
+  )
+  local -a poly=(
+    'PolyMixedInt8Config|Polynomial, cross-workload, raw weights, evict highest - int8 - eight-way'
+    'PolyMixedFp32Config|Polynomial, cross-workload, raw weights, evict highest - fp32 - eight-way'
+    'PolyMcfInt8Config|Polynomial, mcf only, raw weights, evict highest - int8 - eight-way'
+    'PolyMcfFp32Config|Polynomial, mcf only, raw weights, evict highest - fp32 - eight-way'
+  )
+  local -a runs
+  case "$group" in
+    baseline) runs=("${baseline[@]}") ;;
+    linreg)   runs=("${linreg[@]}") ;;
+    poly)     runs=("${poly[@]}") ;;
+    all)      runs=("${baseline[0]}"
+                    'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
+                    "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}") ;;
+    *) echo "unknown group '$group'" >&2; return 2 ;;
+  esac
 
   # Catch mismatched config files before starting long builds.
   local entry config
   for entry in "${runs[@]}"; do
     config=${entry%%|*}
-    if ! grep -Eq "^[[:space:]]*class[[:space:]]+$config[[:space:]]" "$HERE/LinRegConfigs.scala"; then
-      echo "Missing $config in LinRegConfigs.scala. Copy the matched config file from this patch package." >&2
+    if ! grep -Eq "^[[:space:]]*class[[:space:]]+$config[[:space:]]" "$HERE/RegConfigs.scala"; then
+      echo "Missing $config in RegConfigs.scala. Copy the matched config file from this patch package." >&2
       return 1
     fi
   done
 
   mkdir -p /workspace/student-work/results
   local out
-  out=$(mktemp -d "/workspace/student-work/results/linreg-$group-XXXXXX")
+  out=$(mktemp -d "/workspace/student-work/results/reg-$group-XXXXXX")
   printf 'RESULTS: %s\n' "$out"
   if [[ $multi -eq 1 ]]; then
     printf 'config,label,benchmark,status,exit_code\n' > "$out/runs.csv"
   else
     printf 'config,label,status,exit_code\n' > "$out/runs.csv"
   fi
-  cp "$HERE/LinRegReplacement.scala" "$out/LinRegReplacement.scala.snapshot"
-  cp "$HERE/LinRegWeights.scala" "$out/LinRegWeights.scala.snapshot"
-  cp "$HERE/LinRegConfigs.scala" "$out/LinRegConfigs.scala.snapshot"
+  cp "$HERE/RegReplacement.scala" "$out/RegReplacement.scala.snapshot"
+  cp "$HERE/RegWeights.scala" "$out/RegWeights.scala.snapshot"
+  cp "$HERE/RegConfigs.scala" "$out/RegConfigs.scala.snapshot"
   cp "$HERE/apply.sh" "$out/apply.sh.snapshot"
 
   # Snapshot every program (and its sha256) so results stay reproducible.
@@ -344,8 +341,8 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-standardization|--run-all|--run-polynomial|--run-calibration)
-    group="${1#--run-}"
+  --run-all|--run-baseline|--run-linreg|--run-poly)
+    group=${1#--run-}
     shift
     run_models "$group" "$@"
     ;;

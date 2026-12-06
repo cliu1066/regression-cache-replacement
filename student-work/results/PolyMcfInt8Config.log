@@ -1,0 +1,11 @@
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           235074      57295      12258       4098       4096       4132       8194      12309          2         44
+vfilter        230007     139795       7938       8192          0       9162          3          0          2       2890
+downscale      445297     106002      11298      15625       7812       7850          2      23567          3        277
+bgmodel        118953      44372       5128       4608          0       4342          2          0          2       3984
+detect         592750     426156      65568      65536          0      32767         34          0          3          4
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.PolyMcfInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish

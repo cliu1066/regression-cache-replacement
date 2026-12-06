@@ -4,7 +4,7 @@
 most of its misses come from one stage (`bgmodel`) that misses under any
 policy. This suite adds eight bare-metal workloads, one or two per SPEC CPU
 category the regression models were trained on, sized for RTL simulation of
-`LinReg8WayBaseConfig` (16 KiB, 8-way, 32 sets, blocking D$, no L2, no FPU).
+`Reg8WayBaseConfig` (16 KiB, 8-way, 32 sets, blocking D$, no L2, no FPU).
 
 | Workload | Stands in for | Source | Measured phases | What the D$ sees |
 |---|---|---|---|---|
@@ -44,10 +44,10 @@ To run the policies, use the extended `apply.sh`. It builds each config's
 simulator once and runs every program on it:
 
 ```bash
-P=/workspace/student-work/patches/linreg-replacement/apply.sh
-PARALLEL=9 bash $P --run-calibration --workloads      # LRU + Random only
-PARALLEL=9 bash $P --run-standardization --workloads  # + linreg5raw int8/fp32
-PARALLEL=9 bash $P --run-all --workloads              # all 11 configs
+P=/workspace/student-work/patches/reg-replacement/apply.sh
+PARALLEL=9 bash $P --run-baseline --workloads   # LRU + Random only
+PARALLEL=9 bash $P --run-linreg --workloads     # linregmixed, linregmcf (int8, fp32)
+PARALLEL=9 bash $P --run-all --workloads        # every config
 python3 /workspace/student-work/benchmarks/scripts/parse_results.py <results dir>
 ```
 
@@ -83,7 +83,7 @@ The simulator runs at roughly 5,000 instructions per second, so `isp_bench`
 Every size is a make variable, listed under "Sizing" in the `Makefile` (for
 example `make GAPBS_SCALE=13 MST_VERTICES=384`). Changing one rebuilds only
 that workload, and the binary prints the sizes it was built with. For
-calibration, run `--run-calibration` first. If a workload's D$ misses barely
+calibration, run `--run-baseline` first. If a workload's D$ misses barely
 differ between LRU and Random, no policy can help on it at that size. Make it
 larger, or treat it as a control.
 
