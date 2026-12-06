@@ -8,17 +8,35 @@ CY=/workspace/chipyard
 RC="$CY/generators/rocket-chip"
 UTIL_DIR="$RC/src/main/scala/util"
 CONFIG_DIR="$CY/generators/chipyard/src/main/scala/config"
+ISP_BENCH=/workspace/output/isp_bench.riscv
+SUITE_DIR=/workspace/student-work/benchmarks
+SUITE_OUT=/workspace/output/workloads
 
 usage() {
   cat <<'HELP'
 Usage:
-  bash apply.sh                                Install the policy as before
-  bash apply.sh --run-all [PROGRAM.riscv]       Run all 11 configs with labeled logs
-  bash apply.sh --run-polynomial [PROGRAM.riscv] Run only the four polynomial approximations
-  bash apply.sh --run-standardization [PROGRAM.riscv] LRU, Random vs linreg5raw (int8, fp32)
+  bash apply.sh                              Install the policy as before
+  bash apply.sh --run-all [PROGRAMS]         Run all 11 configs with labeled logs
+  bash apply.sh --run-polynomial [PROGRAMS]  Run only the four polynomial approximations
+  bash apply.sh --run-standardization [PROGRAMS]  LRU, Random vs linreg5raw (int8, fp32)
+  bash apply.sh --run-calibration [PROGRAMS] LRU and Random only (workload sizing)
 
+PROGRAMS is zero or more .riscv files, and/or --workloads, which means
+isp_bench plus every binary of the workload suite in
+/workspace/student-work/benchmarks (built first with its Makefile).
 Default program: /workspace/output/isp_bench.riscv
+
+Each config's simulator is built once and then runs every program.
+Environment:
+  JOBS=N          make -j for simulator builds (default 4)
+  PARALLEL=N      programs simulated concurrently per config (default 1)
+  SIM_TIMEOUT=D   kill a simulation after D (timeout(1) syntax, e.g. 4h)
+  LOADMEM=0       load programs over TSI instead of preloading DRAM (slower)
+
 Results: /workspace/student-work/results/linreg-<group>-<unique-id>/
+  one program:   <config>.log, runs.csv (same layout as before)
+  several:       <benchmark>/<config>.log, runs.csv with a benchmark column
+Summarise with: python3 /workspace/student-work/benchmarks/scripts/parse_results.py <dir>
 HELP
 }
 
@@ -69,22 +87,98 @@ policy_is_installed() {
   grep -q 'LinRegReplacement.fromString' "$UTIL_DIR/Replacement.scala"
 }
 
+# Benchmark name for a program path: file name without .riscv.
+bench_name() {
+  local b
+  b=$(basename -- "$1")
+  printf '%s\n' "${b%.riscv}"
+}
+
+# Run one simulation; writes <log> and <log>.status ("status exit_code").
+run_one() {
+  local config="$1" program="$2" log="$3" label="$4" benchmark="$5"
+  local status exit_code
+  local -a cmd=("./simulator-chipyard.harness-$config")
+  # Preload the program into DRAM instead of writing it over the serial TSI
+  # link: same measured results, minutes faster per run (LOADMEM=0 disables).
+  if [[ "${LOADMEM:-1}" != 0 ]]; then
+    cmd+=(+permissive "+loadmem=$program" +permissive-off)
+  fi
+  cmd+=("$program")
+  if [[ -n "${SIM_TIMEOUT:-}" ]]; then
+    cmd=(timeout "$SIM_TIMEOUT" "${cmd[@]}")
+  fi
+  printf '\n========== %s ==========\nCONFIG: %s\nBENCHMARK: %s\n' "$label" "$config" "$benchmark" > "$log"
+  if "${cmd[@]}" < /dev/null >> "$log" 2>&1; then
+    status=completed
+    exit_code=0
+  else
+    exit_code=$?
+    if [[ $exit_code -eq 124 && -n "${SIM_TIMEOUT:-}" ]]; then
+      status=timeout
+    else
+      status=run_failed
+    fi
+  fi
+  printf 'STATUS: %s (exit %s)\n' "$status" "$exit_code" >> "$log"
+  printf '%s %s\n' "$status" "$exit_code" > "$log.status"
+}
+
 run_models() {
   local group="$1"
-  local benchmark="${2:-/workspace/output/isp_bench.riscv}"
+  shift
+  local -a requested=("$@")
+  local -a programs=()
+  local p want_suite=0 want_isp=0
   validate_sources
-  if [[ "$benchmark" != '/workspace/output/isp_bench.riscv' ]]; then
-    [[ -f "$benchmark" && -r "$benchmark" && -s "$benchmark" ]] || {
-      echo "Benchmark missing or unreadable: $benchmark" >&2
-      return 2
-    }
-    benchmark=$(realpath -- "$benchmark")
-  fi
+
+  [[ ${#requested[@]} -gt 0 ]] || requested=("$ISP_BENCH")
+  for p in "${requested[@]}"; do
+    if [[ "$p" == --workloads ]]; then
+      want_suite=1
+      want_isp=1
+    elif [[ "$p" == "$ISP_BENCH" ]]; then
+      want_isp=1
+    fi
+  done
+
   load_environment
 
-  if [[ "$benchmark" == '/workspace/output/isp_bench.riscv' ]]; then
+  if [[ $want_isp -eq 1 ]]; then
     make -C /workspace/course/benchmarks OUTDIR=/workspace/output < /dev/null
   fi
+  if [[ $want_suite -eq 1 ]]; then
+    make -C "$SUITE_DIR" OUTDIR="$SUITE_OUT" < /dev/null
+  fi
+
+  # Expand --workloads and resolve every program to an absolute path.
+  for p in "${requested[@]}"; do
+    if [[ "$p" == --workloads ]]; then
+      programs+=("$ISP_BENCH")
+      local w
+      for w in $(make -s -C "$SUITE_DIR" list < /dev/null); do
+        programs+=("$SUITE_OUT/$w.riscv")
+      done
+      continue
+    fi
+    [[ -f "$p" && -r "$p" && -s "$p" ]] || {
+      echo "Benchmark missing or unreadable: $p" >&2
+      return 2
+    }
+    programs+=("$(realpath -- "$p")")
+  done
+  # Drop duplicates (e.g. isp_bench named explicitly and via --workloads).
+  local -a unique=()
+  local -A seen=()
+  for p in "${programs[@]}"; do
+    [[ -n "${seen[$p]:-}" ]] && continue
+    seen[$p]=1
+    unique+=("$p")
+  done
+  programs=("${unique[@]}")
+  local multi=0
+  [[ ${#programs[@]} -gt 1 ]] && multi=1
+
   if policy_is_installed; then
     echo '[linreg] policy already matches; reusing installed sources'
   else
@@ -103,6 +197,12 @@ run_models() {
       'Random8WayConfig|Baseline - Random - eight-way'
       'LinReg5RawInt8EightWayConfig|Five-feature model, raw weights, evict highest - int8 - eight-way'
       'LinReg5RawFp32EightWayConfig|Five-feature model, raw weights, evict highest - fp32 - eight-way'
+    )
+  fi
+  if [[ "$group" == calibration ]]; then
+    runs=(
+      'Lru8WayConfig|Baseline - true LRU - eight-way'
+      'Random8WayConfig|Baseline - Random - eight-way'
     )
   fi
   if [[ "$group" == all ]]; then
@@ -132,43 +232,110 @@ run_models() {
   local out
   out=$(mktemp -d "/workspace/student-work/results/linreg-$group-XXXXXX")
   printf 'RESULTS: %s\n' "$out"
-  printf 'config,label,status,exit_code\n' > "$out/runs.csv"
+  if [[ $multi -eq 1 ]]; then
+    printf 'config,label,benchmark,status,exit_code\n' > "$out/runs.csv"
+  else
+    printf 'config,label,status,exit_code\n' > "$out/runs.csv"
+  fi
   cp "$HERE/LinRegReplacement.scala" "$out/LinRegReplacement.scala.snapshot"
   cp "$HERE/LinRegWeights.scala" "$out/LinRegWeights.scala.snapshot"
   cp "$HERE/LinRegConfigs.scala" "$out/LinRegConfigs.scala.snapshot"
   cp "$HERE/apply.sh" "$out/apply.sh.snapshot"
-  cp "$benchmark" "$out/benchmark.riscv"
-  printf 'Original benchmark: %s\n' "$benchmark" > "$out/benchmark.txt"
-  sha256sum "$out/benchmark.riscv" > "$out/benchmark.sha256"
+
+  # Snapshot every program (and its sha256) so results stay reproducible.
+  local -a snap=() bdirs=() bnames=()
+  local bname bdir
+  for p in "${programs[@]}"; do
+    bname=$(bench_name "$p")
+    if [[ $multi -eq 1 ]]; then
+      bdir="$out/$bname"
+      mkdir -p "$bdir"
+    else
+      bdir="$out"
+    fi
+    cp "$p" "$bdir/benchmark.riscv"
+    printf 'Original benchmark: %s\n' "$p" > "$bdir/benchmark.txt"
+    (cd "$bdir" && sha256sum benchmark.riscv > benchmark.sha256)
+    snap+=("$bdir/benchmark.riscv")
+    bdirs+=("$bdir")
+    bnames+=("$bname")
+  done
+  if [[ $multi -eq 1 && -f "$SUITE_OUT/expected.csv" ]]; then
+    cp "$SUITE_OUT/expected.csv" "$out/expected.csv"
+  fi
 
   cd "$CY/sims/verilator"
-  local label status exit_code
+  local label status exit_code i log
   local failed=0
+  local parallel="${PARALLEL:-1}"
+  # 1. Build every simulator first (sequentially: builds share the sbt
+  #    project). A config whose build fails gets build_failed logs.
+  local -A build_rc=()
   for entry in "${runs[@]}"; do
     config=${entry%%|*}
     label=${entry#*|}
-    printf '\n========== %s ==========\nCONFIG: %s\nBENCHMARK: %s\n' "$label" "$config" "$benchmark" |
-      tee "$out/$config.log" | tee -a "$out/all-models.log"
     printf 'CONFIG: %s\nLABEL: %s\n' "$config" "$label" > "$out/$config.build.log"
     printf 'BUILDING %s\n' "$config"
     if make CONFIG="$config" -j"${JOBS:-4}" < /dev/null >> "$out/$config.build.log" 2>&1; then
-      if "./simulator-chipyard.harness-$config" "$out/benchmark.riscv" < /dev/null 2>&1 |
-        tee -a "$out/$config.log" | tee -a "$out/all-models.log"; then
-        status=completed
-        exit_code=0
-      else
-        exit_code=$?
-        status=run_failed
-        failed=1
-      fi
+      build_rc[$config]=0
     else
-      exit_code=$?
-      status=build_failed
-      failed=1
+      build_rc[$config]=$?
     fi
-    printf 'STATUS: %s (exit %s)\n' "$status" "$exit_code" |
-      tee -a "$out/$config.log" | tee -a "$out/all-models.log"
-    printf '"%s","%s","%s",%s\n' "$config" "$label" "$status" "$exit_code" >> "$out/runs.csv"
+  done
+
+  # 2. Simulate every (config, program) pair from one pool of PARALLEL jobs,
+  #    so a slow program on one config does not idle the other cores.
+  for entry in "${runs[@]}"; do
+    config=${entry%%|*}
+    label=${entry#*|}
+    [[ "${build_rc[$config]}" -eq 0 ]] || continue
+    for i in "${!programs[@]}"; do
+      log="${bdirs[$i]}/$config.log"
+      printf 'RUNNING %s on %s\n' "${bnames[$i]}" "$config"
+      if [[ "$parallel" -le 1 ]]; then
+        run_one "$config" "${snap[$i]}" "$log" "$label" "${programs[$i]}"
+      else
+        while [[ $(jobs -rp | wc -l) -ge "$parallel" ]]; do
+          wait -n || true
+        done
+        run_one "$config" "${snap[$i]}" "$log" "$label" "${programs[$i]}" &
+      fi
+    done
+  done
+  wait || true
+
+  # 3. Collect results in config and program order, so logs read the same
+  #    at any PARALLEL.
+  for entry in "${runs[@]}"; do
+    config=${entry%%|*}
+    label=${entry#*|}
+    if [[ "${build_rc[$config]}" -ne 0 ]]; then
+      exit_code=${build_rc[$config]}
+      failed=1
+      for i in "${!programs[@]}"; do
+        log="${bdirs[$i]}/$config.log"
+        printf '\n========== %s ==========\nCONFIG: %s\nBENCHMARK: %s\nSTATUS: build_failed (exit %s)\n' \
+          "$label" "$config" "${programs[$i]}" "$exit_code" | tee "$log" | tee -a "$out/all-models.log"
+        if [[ $multi -eq 1 ]]; then
+          printf '"%s","%s","%s","%s",%s\n' "$config" "$label" "${bnames[$i]}" build_failed "$exit_code" >> "$out/runs.csv"
+        else
+          printf '"%s","%s","%s",%s\n' "$config" "$label" build_failed "$exit_code" >> "$out/runs.csv"
+        fi
+      done
+      continue
+    fi
+    for i in "${!programs[@]}"; do
+      log="${bdirs[$i]}/$config.log"
+      read -r status exit_code < "$log.status"
+      rm -f "$log.status"
+      [[ "$status" == completed ]] || failed=1
+      cat "$log" | tee -a "$out/all-models.log"
+      if [[ $multi -eq 1 ]]; then
+        printf '"%s","%s","%s","%s",%s\n' "$config" "$label" "${bnames[$i]}" "$status" "$exit_code" >> "$out/runs.csv"
+      else
+        printf '"%s","%s","%s",%s\n' "$config" "$label" "$status" "$exit_code" >> "$out/runs.csv"
+      fi
+    done
   done
   printf '\nFINISHED. Results saved in:\n%s\n' "$out"
   return "$failed"
@@ -177,20 +344,10 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-standardization)
+  --run-standardization|--run-all|--run-polynomial|--run-calibration)
+    group="${1#--run-}"
     shift
-    [[ $# -le 1 ]] || { usage >&2; exit 2; }
-    run_models standardization "${1:-/workspace/output/isp_bench.riscv}"
-    ;;
-  --run-all|--run-polynomial)
-    action="$1"
-    shift
-    [[ $# -le 1 ]] || { usage >&2; exit 2; }
-    if [[ "$action" == --run-all ]]; then
-      run_models all "${1:-/workspace/output/isp_bench.riscv}"
-    else
-      run_models polynomial "${1:-/workspace/output/isp_bench.riscv}"
-    fi
+    run_models "$group" "$@"
     ;;
   *) usage >&2; exit 2 ;;
 esac

@@ -108,6 +108,8 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
 
 6. Compare policies: `bash /workspace/student-work/patches/linreg-replacement/apply.sh --run-standardization` builds and runs LRU, Random and both `linreg5raw` configs; `--run-all` runs every linreg config. Compare cycles and D$ misses.
 
+7. Broader workloads: add `--workloads` to any `--run-*` command to run `isp_bench` plus the eight SPEC-like workloads in `student-work/benchmarks/` (graph analytics, pathfinding, compression, an interpreter running a compiler, discrete-event-style simulation, stencils) on each simulator, e.g. `PARALLEL=9 bash .../apply.sh --run-standardization --workloads`. `--run-calibration` runs only LRU and Random. Summarise with `python3 /workspace/student-work/benchmarks/scripts/parse_results.py <results dir>`. See [student-work/benchmarks/README.md](student-work/benchmarks/README.md).
+
 ## Changing weights or adding a model
 Edit `patches/linreg-replacement/LinRegWeights.scala` (add a `LinRegModel` and list it in `models`; weights must be on raw, unscaled feature values), add a config line in `LinRegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.
 

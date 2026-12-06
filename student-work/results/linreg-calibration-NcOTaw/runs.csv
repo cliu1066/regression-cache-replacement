@@ -1,0 +1,19 @@
+config,label,benchmark,status,exit_code
+"Lru8WayConfig","Baseline - true LRU - eight-way","isp_bench","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","bzip2","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","dijkstra","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","health","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","mst","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","gapbs","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","stencil","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","lua","completed",0
+"Lru8WayConfig","Baseline - true LRU - eight-way","astar","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","isp_bench","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","bzip2","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","dijkstra","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","health","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","mst","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","gapbs","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","stencil","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","lua","completed",0
+"Random8WayConfig","Baseline - Random - eight-way","astar","completed",0

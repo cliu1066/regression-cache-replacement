@@ -1,0 +1,19 @@
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/mst.riscv
+mst
+vertices 256
+Make phase 2
+Make phase 3
+Make phase 4
+Make returning
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+mst           7593606    1582980     410345     542978          0     186453     132029          0          7     196136
+mst cost 8293
+total cycles 56819101 instret 10125946
+CHECKSUM,8293
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

@@ -1,0 +1,15 @@
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/gapbs.riscv
+gapbs
+scale 12 degree 8: 4096 vertices, 53284 directed edges
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+bfs           2284895    1299507     252916     214281          0     154941      11325         30         17      20722
+sssp          5975759    2845000     398695     925496          0     257011      32162          0          4     102504
+total cycles 12939592 instret 6456409
+CHECKSUM,3211414326458974258
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
