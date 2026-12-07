@@ -1,0 +1,3 @@
+CONFIG: LinReg5RawInt8EightWayConfig
+LABEL: Five-feature model, raw weights, evict highest - int8 - eight-way
+make: Nothing to be done for 'default'.

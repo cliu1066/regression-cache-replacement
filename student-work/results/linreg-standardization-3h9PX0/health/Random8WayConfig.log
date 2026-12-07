@@ -1,0 +1,16 @@
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/health.riscv
+health
+levels 5 steps 40
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+sim          15026946    4387702     621949     982947      45429     343165     368560      90858         25     160106
+results        120233      55673       5048      13373          0       3345       2732          0          5       2917
+patients 955, time 16352, hospitals 1013
+total cycles 15413597 instret 4566858
+CHECKSUM,1425680
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

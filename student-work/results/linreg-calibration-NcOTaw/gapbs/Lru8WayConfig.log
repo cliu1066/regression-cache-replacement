@@ -1,0 +1,15 @@
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/gapbs.riscv
+gapbs
+scale 12 degree 8: 4096 vertices, 53284 directed edges
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+bfs           2274324    1299507     252916     214281          0     154947      11325         30         17      20131
+sssp          5792129    2845000     398695     925496          0     256992      32071          0          4      91544
+total cycles 12641894 instret 6456388
+CHECKSUM,3211414326458974258
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

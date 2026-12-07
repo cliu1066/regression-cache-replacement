@@ -1,0 +1,292 @@
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           233688      57295      12258       4098       4096       4125       8194      12314          2          1
+vfilter        166491     139795       7938       8192          0       7885          3          0          2         62
+downscale      441797     106002      11298      15625       7812       7853          2      23504          3         15
+bgmodel        124635      44372       5128       4608          0       4342          2          0          2       4123
+detect         593546     426156      65568      65536          0      32767         34          0          3         30
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/bzip2.riscv
+bzip2
+input bytes 16384
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+compress     19740592   10868533    1443092    2005459          6     980132     108547         17        528     198663
+decompress    3671060    2406382     324316     361731       1921     172482      75738       3487        258      13170
+compressed bytes 4564
+total cycles 24057749 instret 13562901
+CHECKSUM,7629583894174744082
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/dijkstra.riscv
+dijkstra
+queries 3
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+dijkstra     27982540    7673513    1379772    1662993     254300     838586      40902     762903         19      15414
+total cycles 28676200 instret 8082332
+CHECKSUM,75772015
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/health.riscv
+health
+levels 5 steps 40
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+sim          14683642    4387702     621949     982947      45429     342751     365360      90858         25     145170
+results        117263      55673       5048      13373          0       3345       2732          0          5       2819
+patients 955, time 16352, hospitals 1013
+total cycles 15065532 instret 4566832
+CHECKSUM,1425680
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/mst.riscv
+mst
+vertices 256
+Make phase 2
+Make phase 3
+Make phase 4
+Make returning
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+mst           7579107    1582980     410345     542978          0     186453     132076          0          7     196259
+mst cost 8293
+total cycles 56707316 instret 10125918
+CHECKSUM,8293
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/gapbs.riscv
+gapbs
+scale 12 degree 8: 4096 vertices, 53284 directed edges
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+bfs           2274324    1299507     252916     214281          0     154947      11325         30         17      20131
+sssp          5792129    2845000     398695     925496          0     256992      32071          0          4      91544
+total cycles 12641894 instret 6456388
+CHECKSUM,3211414326458974258
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/stencil.riscv
+stencil
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+jacobi2d      3450604    2488710     156651     774400          0     154869          0          0          5      20061
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+heat3d        4344889    3493340     133855     894457          0     127769          0          0          8      19178
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+fdtd2d        2468030    1694935     122881     520390          0     121061          0          0          7      17891
+total cycles 14833425 instret 9339762
+CHECKSUM,8294602468289459653
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/lua.riscv
+lua
+functions 2, source bytes 1450
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+parse         5655089    3362297     402874     784639        400     211280     260727       1396       6302       9555
+opt           1731041     840443     123582     178147         41      87309      63733       1345       7424       3907
+codegen       6720028    3719184     528256     842124        123     313027     277390       4127       8101      17189
+exec           946150     531933      65602     113009         33      38254      41263       1509        719       3213
+asm bytes 3881, exec 4286630156, tokens 631, folded 22, cse 0, spills 0
+total cycles 25478407 instret 13652638
+CHECKSUM,16120143574621617665
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/astar.riscv
+astar
+grid 64x64, 4 searches
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+astar        18240739    9455278    2944071    2728834          0    1171154     168310      14886         72     148926
+succeeded 4, failed 0
+total cycles 19316748 instret 9592760
+CHECKSUM,15375888765828830179
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/isp_bench.riscv
+isp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+gain           233835      57295      12258       4098       4096       4128       8194      12312          2          6
+vfilter        168187     139795       7938       8192          0       7916          3          0          2        129
+downscale      441930     106002      11298      15625       7812       7859          2      23497          3         23
+bgmodel        118705      44372       5128       4608          0       4342          2          0          2       3767
+detect         593757     426156      65568      65536          0      32772         34          0          3         32
+CHECKSUM,16354626226523808691
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/bzip2.riscv
+bzip2
+input bytes 16384
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+compress     19974397   10868533    1443092    2005459          6     980882     108563         17        528     208518
+decompress    3710740    2406382     324316     361731       1921     172521      75713       3487        258      15046
+compressed bytes 4564
+total cycles 24331427 instret 13563017
+CHECKSUM,7629583894174744082
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/dijkstra.riscv
+dijkstra
+queries 3
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+dijkstra     28073703    7673513    1379772    1662993     254300     838329      41020     762903         19      20265
+total cycles 28766632 instret 8082220
+CHECKSUM,75772015
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/health.riscv
+health
+levels 5 steps 40
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+sim          15026946    4387702     621949     982947      45429     343165     368560      90858         25     160106
+results        120233      55673       5048      13373          0       3345       2732          0          5       2917
+patients 955, time 16352, hospitals 1013
+total cycles 15413597 instret 4566858
+CHECKSUM,1425680
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/mst.riscv
+mst
+vertices 256
+Make phase 2
+Make phase 3
+Make phase 4
+Make returning
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+mst           7593606    1582980     410345     542978          0     186453     132029          0          7     196136
+mst cost 8293
+total cycles 56819101 instret 10125946
+CHECKSUM,8293
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/gapbs.riscv
+gapbs
+scale 12 degree 8: 4096 vertices, 53284 directed edges
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+bfs           2284895    1299507     252916     214281          0     154941      11325         30         17      20722
+sssp          5975759    2845000     398695     925496          0     257011      32162          0          4     102504
+total cycles 12939592 instret 6456409
+CHECKSUM,3211414326458974258
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/stencil.riscv
+stencil
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+jacobi2d      3474079    2488710     156651     774400          0     154869          0          0          5      21458
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+heat3d        4410919    3493340     133855     894457          0     127769          0          0          8      23770
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+fdtd2d        2499111    1694935     122881     520390          0     121113          0          0          7      19018
+total cycles 14956029 instret 9339814
+CHECKSUM,8294602468289459653
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/lua.riscv
+lua
+functions 2, source bytes 1450
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+parse         5727276    3362297     402874     784639        400     211290     260894       1397       6302      13119
+opt           1778977     840443     123582     178147         41      87313      63985       1345       7424       6290
+codegen       6865008    3719184     528256     842124        123     313079     277951       4126       8101      24770
+exec           974192     531933      65602     113009         33      38272      41331       1510        719       4626
+asm bytes 3881, exec 4286630156, tokens 631, folded 22, cse 0, spills 0
+total cycles 25851829 instret 13652531
+CHECKSUM,16120143574621617665
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/astar.riscv
+astar
+grid 64x64, 4 searches
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+astar        19065273    9455278    2944071    2728834          0    1171242     169377      14886         72     182700
+succeeded 4, failed 0
+total cycles 20140467 instret 9592774
+CHECKSUM,15375888765828830179
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

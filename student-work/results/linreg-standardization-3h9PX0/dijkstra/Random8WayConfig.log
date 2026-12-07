@@ -1,0 +1,14 @@
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/dijkstra.riscv
+dijkstra
+queries 3
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+dijkstra     28073703    7673513    1379772    1662993     254300     838329      41020     762903         19      20265
+total cycles 28766632 instret 8082220
+CHECKSUM,75772015
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

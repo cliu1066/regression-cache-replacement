@@ -1,0 +1,18 @@
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/workloads/lua.riscv
+lua
+functions 2, source bytes 1450
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+parse         5727276    3362297     402874     784639        400     211290     260894       1397       6302      13119
+opt           1778977     840443     123582     178147         41      87313      63985       1345       7424       6290
+codegen       6865008    3719184     528256     842124        123     313079     277951       4126       8101      24770
+exec           974192     531933      65602     113009         33      38272      41331       1510        719       4626
+asm bytes 3881, exec 4286630156, tokens 631, folded 22, cse 0, spills 0
+total cycles 25851829 instret 13652531
+CHECKSUM,16120143574621617665
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

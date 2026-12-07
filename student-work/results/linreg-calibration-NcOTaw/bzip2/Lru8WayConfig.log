@@ -1,0 +1,16 @@
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/workloads/bzip2.riscv
+bzip2
+input bytes 16384
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+compress     19740592   10868533    1443092    2005459          6     980132     108547         17        528     198663
+decompress    3671060    2406382     324316     361731       1921     172482      75738       3487        258      13170
+compressed bytes 4564
+total cycles 24057749 instret 13562901
+CHECKSUM,7629583894174744082
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

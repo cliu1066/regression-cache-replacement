@@ -319,7 +319,7 @@ bash /workspace/student-work/patches/reg-replacement/apply.sh --run-duel [PROGRA
 
 All commands run **inside the course container**. `/workspace/chipyard` is reset every time the container exits, so redo steps 2-3 each session.
 
-1. Get the latest branch on the host (the sampler duel and the new benchmarks are on `sampler-duel` until it is merged) and start the container:
+1. Get the latest `main` on the host and start the container:
    ```bash
    git pull
    docker compose run --rm chipyard
@@ -354,7 +354,7 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    ```
    Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something. `--run-all` includes both.
 
-6. Compare policies with `bash /workspace/student-work/patches/reg-replacement/apply.sh <option> [PROGRAM.riscv]`. Each option installs the patches, rebuilds the course benchmarks, then builds and runs its configs on `PROGRAM.riscv` (default `/workspace/output/isp_bench.riscv`), saving logs in `student-work/results/reg-<group>-<id>/`:
+6. Compare policies with `bash /workspace/student-work/patches/reg-replacement/apply.sh <option> [PROGRAM.riscv ...]`. Each option installs the patches, rebuilds the course benchmarks, then builds each of its configs once and runs it on every program given (default `/workspace/output/isp_bench.riscv`), saving logs in `student-work/results/reg-<group>-<id>/`:
    - `--run-all`: every config, including `ExactLru8WayConfig`
    - `--run-baseline`: `Lru8WayConfig`, `Random8WayConfig`
    - `--run-linreg`: `linregmixed` and `linregmcf` (int8, fp32)
@@ -367,6 +367,8 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    - `--run-compare`: `Lru8WayConfig`, `Random8WayConfig`, `L1dStreamInt8Config`, `Dpc3BranchInt8Config` and both sampler duels
 
    Compare cycles and D$ misses.
+
+7. Broader workloads: add `--workloads` to any `--run-*` command to run `isp_bench` plus the eight SPEC-like workloads in `student-work/benchmarks/` (graph analytics, pathfinding, compression, an interpreter running a compiler, discrete-event-style simulation, stencils) on each simulator, e.g. `PARALLEL=9 bash .../apply.sh --run-linreg --workloads`. Use `--run-baseline` (LRU and Random) to check that a workload is sensitive to replacement at all. Summarise with `python3 /workspace/student-work/benchmarks/scripts/parse_results.py <results dir>`. See [student-work/benchmarks/README.md](student-work/benchmarks/README.md).
 
 ## Course benchmarks (`course/benchmarks/`)
 
