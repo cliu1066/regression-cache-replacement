@@ -34,7 +34,7 @@ All configs, including the LRU and Random baselines, are in `patches/reg-replace
 | `L1dBranchInt8Config` / `...Fp32...` | `l1dbranch-int8` / `-fp32` | Linear, L1D-matched DPC-3, branchy group |
 | `DuelBranchInt8N1Config` / `...N2...` | `duel1-dpc3branch-int8` / `duel2-...` | Sampler set dueling, LRU vs `dpc3branch-int8`, 1 or 2 shadow sets |
 
-All six models use the notebook's raw (unscaled) weights and evict the highest score.
+Every model uses raw (unscaled) weights, so they apply directly to the hardware counter values, and evicts the highest score.
 
 Policy strings have the form `<model>-int8` or `<model>-fp32`. Models are defined in `RegWeights.scala`.
 
@@ -107,6 +107,16 @@ Notes:
 - The replay numbers `lru_rank` with 0 = LRU. The trainer flips it to the hardware convention (0 = MRU) before fitting.
 - `400.perlbench-50B`, `403.gcc-48B` and `410.bwaves-945B` fit in the 1 MiB replayed LLC and produce no eviction decisions. gobmk produces only about 4K decisions, but it still gets its full benchmark weight.
 - The features count LLC events, not accesses to one D$ set, and the training cache is an LLC that sees only L2 misses. In that stream, the most recently used line is usually reused last (for gcc, 75% of oracle victims are the MRU line), so all three models have a negative `lru_rank` weight and evict recently used lines. That may not carry over to Rocket's L1 D$, so compare against `Lru8WayConfig`.
+- The `dpc3*` features are not hardware-matched. `build_dataset.py` defines them differently from `RegReplacement`:
+
+  | Feature | `build_dataset.py` (training) | `RegReplacement` (hardware) |
+  |---|---|---|
+  | `frequency` | uses in the last 1,025 global events, the insert included, so never 0 | hits since the line was loaded; 0 at insert |
+  | `last_reuse` | 0 until the line is reused | 255 on load |
+  | `recency`, `age` | global LLC events | accesses to the line's set |
+  | `set_pressure` | misses in a 1,024-event sliding window | misses in a 256-access tumbling window |
+
+  So `dpc3branch` (and `DuelBranchInt8*`, which uses it as policy B) scores lines on a different scale from the one it was fitted on. Its hardware results are real measurements, but the fit and replay numbers don't describe the deployed policy. The `l1d*` models use `l1d_replay.py`, which follows the hardware rules exactly. To get a hardware-matched `dpc3` model, retrain from `l1d_replay.decisions()` on the LLC logs.
 
 ### L1D-matched models (`l1dstream`, `l1dirreg`, `l1dbranch`)
 
@@ -265,7 +275,8 @@ Results (`scripts/isp/duel_replay.md`, PSEL = 3 bits):
 - **Shadow sets** (set 0 for N1; sets 0 and 16 for N2) each get two copies of tags + counters, no data: one copy run by LRU and one by the model. Every access to a sampled set also accesses both copies. A miss only in the LRU copy moves PSEL up; a miss only in the model copy moves it down. All real sets use the model while PSEL > 4.
 - **DCache hook:** `apply.sh` adds one line to the exact-fill block in `DCache.scala`. It passes the access that updates the replacement state (`s2_repl_hit`), its set index and its physical line address to `observe()`. A miss is seen once, when its replay hits the refilled line. The line is removed before the exact-fill patch's reapply check and added back after, so `apply.sh` stays safe to rerun.
 - **Cost:** 21-bit tags (32-bit physical addresses) + 16 counter bits per way (valid, rank, frequency, age): 2 x 8 x 37 = 592 bits per shadow set, plus 3 bits of PSEL. N1 = 595 bits, N2 = 1,187 bits.
-- **Debug:** run the simulator with `+duel_trace=1` to print every policy switch with the PSEL value.
+- **Debug:** run the simulator with `+duel_trace=1` to print every policy switch with the PSEL value, or `+duel_trace=2` to also print every access to a sampled set (PSEL before the update) for `scripts/isp/check_duel_trace.py`.
+- **Replay timing differs from the RTL.** `l1d_replay.sampled_duel()` updates PSEL from a sampled access's shadow outcome and then picks that same access's real victim with the new PSEL. In hardware the victim is chosen at the miss, and `observe()` updates PSEL only later, when the replay hits the refilled line. So near the midpoint, the replay can switch policy one sampled miss earlier than the RTL. This is too small to explain the `detect` gap below (405 vs 50), but account for it when comparing traces.
 - Policy strings are `duel<n>-<model>-int8|fp32`, so other pairs need only a new config line. Policy A is always LRU.
 
 Hardware (`--run-duel`; results `reg-duel-fvXYjY` for isp_bench, `reg-duel-hj0JF9` for rsort):
@@ -308,7 +319,7 @@ bash /workspace/student-work/patches/reg-replacement/apply.sh --run-duel [PROGRA
 
 All commands run **inside the course container**. `/workspace/chipyard` is reset every time the container exits, so redo steps 2-3 each session.
 
-1. Get the latest `main` on the host and start the container:
+1. Get the latest branch on the host (the sampler duel and the new benchmarks are on `sampler-duel` until it is merged) and start the container:
    ```bash
    git pull
    docker compose run --rm chipyard
@@ -343,7 +354,7 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    ```
    Run `isp_bench` on both. Cycle and miss counts must be identical. Any difference means the patch broke something. `--run-all` includes both.
 
-6. Compare policies with `bash /workspace/student-work/patches/reg-replacement/apply.sh <option>`. Each option installs the patches, builds `isp_bench`, then builds and runs its configs, saving logs in `student-work/results/reg-<group>-<id>/`:
+6. Compare policies with `bash /workspace/student-work/patches/reg-replacement/apply.sh <option> [PROGRAM.riscv]`. Each option installs the patches, rebuilds the course benchmarks, then builds and runs its configs on `PROGRAM.riscv` (default `/workspace/output/isp_bench.riscv`), saving logs in `student-work/results/reg-<group>-<id>/`:
    - `--run-all`: every config, including `ExactLru8WayConfig`
    - `--run-baseline`: `Lru8WayConfig`, `Random8WayConfig`
    - `--run-linreg`: `linregmixed` and `linregmcf` (int8, fp32)
@@ -351,8 +362,26 @@ All commands run **inside the course container**. `/workspace/chipyard` is reset
    - `--run-ranking`: `ranklin` and `rankpoly` (int8, fp32)
    - `--run-dpc3`: `dpc3stream`, `dpc3irreg`, `dpc3branch` (int8, fp32)
    - `--run-l1d`: `l1dstream`, `l1dirreg`, `l1dbranch` (int8, fp32)
+   - `--run-l1d-int8`: the three `l1d*` models, int8 only
+   - `--run-duel`: `Lru8WayConfig`, `Dpc3BranchInt8Config` and both sampler duels (`DuelBranchInt8N1Config`, `DuelBranchInt8N2Config`)
+   - `--run-compare`: `Lru8WayConfig`, `Random8WayConfig`, `L1dStreamInt8Config`, `Dpc3BranchInt8Config` and both sampler duels
 
    Compare cycles and D$ misses.
+
+## Course benchmarks (`course/benchmarks/`)
+
+`make` builds every benchmark into `/workspace/output/<name>.riscv` (plus a `.dump` with `make dump`). Each prints a per-phase table (`cycles`, `instret`, ..., `dc_miss`) from the `hpm.h`/`metrics.h` harness. The riscv-tests ports keep the original kernel and data set; only the timing harness differs. Each port has a `warmup` phase (the riscv-tests PREALLOCATE step), then the timed kernel, and prints `VERIFY,ok` when the result matches the reference.
+
+| Benchmark | Timed phase | Data | Responds to the replacement policy? |
+|---|---|---|---|
+| `isp_bench` | `gain`, `vfilter`, `downscale`, `bgmodel`, `detect` | image pipeline | Yes, mainly `bgmodel` (16 lines cycle through each 8-way set) |
+| `rsort_bench` | `rsort` (radix sort) | 2,048 keys | Yes: the LLC-trained models lose badly here |
+| `qsort_bench` | `qsort` | 2,048 keys | Barely: LRU has 4 misses |
+| `memcpy_bench` | `memcpy` | 4,000 ints (16 KB in, 16 KB out) | Yes: LRU thrashes; `dpc3*` models cut misses about 44% |
+| `vvadd_bench` | `vvadd` | 300 ints | No: 0 misses under LRU (fits in the 16 KiB D$) |
+| `multiply_bench` | `multiply` | 100 int pairs | No: 0 misses under every policy |
+
+Hardware results for the last four are in `student-work/results/reg-gapfill-*`.
 
 ## Changing weights or adding a model
 Edit `patches/reg-replacement/RegWeights.scala` (add a `RegModel` and list it in `models`; weights must be on raw, unscaled feature values), add a config line in `RegConfigs.scala`, then re-run `apply.sh` and rebuild. Each new config is a full hardware rebuild, so batch changes where you can.

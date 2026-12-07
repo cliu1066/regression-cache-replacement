@@ -90,6 +90,7 @@ policy_is_installed() {
   cmp -s "$HERE/RegWeights.scala" "$UTIL_DIR/RegWeights.scala" &&
   cmp -s "$HERE/RegDuel.scala" "$UTIL_DIR/RegDuel.scala" &&
   [[ $(grep -c "$DUEL_HOOK_KEY" "$DCACHE") == 1 ]] &&
+  grep -qxF -- "$DUEL_HOOK" "$DCACHE" &&
   cmp -s "$HERE/RegConfigs.scala" "$CONFIG_DIR/RegConfigs.scala" &&
   [[ -f "$UTIL_DIR/FillAwareReplacement.scala" ]] &&
   grep -qw 'RegReplacement.handles' "$UTIL_DIR/Replacement.scala" &&

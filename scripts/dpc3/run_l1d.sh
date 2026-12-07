@@ -15,4 +15,5 @@ one() {
   echo "done $name"
 }
 export -f one; export D
-ls "$D"/raw/*.champsimtrace.xz | xargs -P "${JOBS:-6}" -I{} bash -c 'one {}'
+ls "$D"/raw/*.champsimtrace.xz | while read -r t; do if [[ -f "$t.ok" ]]; then echo "$t"; fi; done \
+  | xargs -P "${JOBS:-6}" -I{} bash -c 'one {}'
