@@ -1,0 +1,84 @@
+
+========== Baseline - true LRU - eight-way ==========
+CONFIG: Lru8WayConfig
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163968      88604      23302      22789          0      19977       1796          0         10        268
+qsort          199709     123494      33567      26935          0      17116       5369          0          1          4
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Lru8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Baseline - Random - eight-way ==========
+CONFIG: Random8WayConfig
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         165064      88604      23302      22789          0      19977       1796          0         10        298
+qsort          200032     123494      33567      26935          0      17116       5371          0          1         63
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11433' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Random8WayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, L1D-matched DPC-3 stream/numeric group - int8 - eight-way ==========
+CONFIG: L1dStreamInt8Config
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163984      88604      23302      22789          0      19977       1796          0         10        267
+qsort          199764     123494      33567      26935          0      17116       5367          0          1          4
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11435' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.L1dStreamInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Linear, DPC-3 branchy group, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: Dpc3BranchInt8Config
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163527      88604      23302      22789          0      19977       1796          0         10        266
+qsort          204706     123494      33567      26935          0      17116       5411          0          1        159
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.Dpc3BranchInt8Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Sampler duel, LRU vs dpc3branch-int8, 1 shadow set, 3-bit PSEL - eight-way ==========
+CONFIG: DuelBranchInt8N1Config
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163968      88604      23302      22789          0      19977       1796          0         10        268
+qsort          199709     123494      33567      26935          0      17116       5369          0          1          4
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.DuelBranchInt8N1Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
+
+========== Sampler duel, LRU vs dpc3branch-int8, 2 shadow sets, 3-bit PSEL - eight-way ==========
+CONFIG: DuelBranchInt8N2Config
+BENCHMARK: /workspace/output/qsort_bench.riscv
+qsort_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+warmup         163968      88604      23302      22789          0      19977       1796          0         10        268
+qsort          200544     123494      33567      26935          0      17116       5395          0          1         29
+CHECKSUM,5473034059094145177
+VERIFY,ok
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.DuelBranchInt8N2Config/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

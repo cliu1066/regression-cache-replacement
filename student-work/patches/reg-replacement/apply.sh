@@ -25,6 +25,7 @@ Usage:
   bash apply.sh --run-l1d      [PROGRAM.riscv] l1dstream, l1dirreg, l1dbranch (int8, fp32)
   bash apply.sh --run-l1d-int8 [PROGRAM.riscv] l1dstream, l1dirreg, l1dbranch (int8 only)
   bash apply.sh --run-duel     [PROGRAM.riscv] LRU, dpc3branch-int8, sampler duel of the two (1 and 2 shadow sets)
+  bash apply.sh --run-compare  [PROGRAM.riscv] LRU, Random, l1dstream-int8, dpc3branch-int8, duel N1 and N2
 
 Default program: /workspace/output/isp_bench.riscv (course benchmarks: /workspace/output/<name>.riscv, rebuilt automatically, e.g. rsort_bench)
 Results: /workspace/student-work/results/reg-<group>-<unique-id>/
@@ -171,6 +172,7 @@ run_models() {
     l1d)      runs=("${l1d[@]}") ;;
     l1d-int8) runs=("${l1d[0]}" "${l1d[2]}" "${l1d[4]}") ;;
     duel)     runs=("${baseline[0]}" "${dpc3[4]}" "${duel[@]}") ;;
+    compare)  runs=("${baseline[@]}" "${l1d[0]}" "${dpc3[4]}" "${duel[@]}") ;;
     all)      runs=("${baseline[0]}"
                     'ExactLru8WayConfig|Validation - exact-fill LRU - eight-way'
                     "${baseline[@]:1}" "${linreg[@]}" "${poly[@]}" "${ranking[@]}" "${dpc3[@]}" "${l1d[@]}" "${duel[@]}") ;;
@@ -237,7 +239,7 @@ run_models() {
 case "${1:-}" in
   '') install_policy ;;
   --help|-h) usage ;;
-  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3|--run-l1d|--run-l1d-int8|--run-duel)
+  --run-all|--run-baseline|--run-linreg|--run-poly|--run-ranking|--run-dpc3|--run-l1d|--run-l1d-int8|--run-duel|--run-compare)
     group=${1#--run-}
     shift
     [[ $# -le 1 ]] || { usage >&2; exit 2; }
