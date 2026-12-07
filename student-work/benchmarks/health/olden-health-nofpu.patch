@@ -1,0 +1,132 @@
+diff --git a/health.c b/health.c
+index 258955f..0d37f83 100644
+--- a/health.c
++++ b/health.c
+@@ -30,7 +30,7 @@ struct Village *alloc_tree(int level, int label, struct Village *back) {
+     new->back = back;
+     new->label = label;
+     new->seed = label * (IQ + seed); 
+-    new->hosp.personnel = (int)pow(2, level - 1);
++    new->hosp.personnel = 1 << (level - 1);  /* NOFPU: was (int)pow(2, level - 1) */
+     new->hosp.free_personnel = new->hosp.personnel;
+     new->hosp.num_waiting_patients = 0;
+     new->hosp.assess.forward = NULL;
+@@ -63,9 +63,9 @@ struct Results get_results(struct Village *village) {
+   struct Results         fval[4];
+   struct Results         r1;
+ 
+-  r1.total_hosps = 0.0;
+-  r1.total_patients = 0.0;
+-  r1.total_time = 0.0;
++  r1.total_hosps = 0;
++  r1.total_patients = 0;
++  r1.total_time = 0;
+ 
+   if (village == NULL) return r1;
+ 
+@@ -85,9 +85,9 @@ struct Results get_results(struct Village *village) {
+   list = village->returned.forward;
+   while (list != NULL) {
+     p = list->patient;
+-    r1.total_hosps += (float)(p->hosps_visited);
+-    r1.total_time += (float)(p->time); 
+-    r1.total_patients += 1.0;
++    r1.total_hosps += p->hosps_visited;
++    r1.total_time += p->time;
++    r1.total_patients += 1;
+     list = list->forward;
+   }
+ 
+@@ -116,7 +116,7 @@ void check_patients_inside(struct Village *village, struct List *list)
+ }
+ 
+ struct List *check_patients_assess(struct Village *village, struct List *list) {
+-  float rand;
++  long long rand;  /* NOFPU: was float */
+   struct Patient *p;
+   struct List *up = NULL;
+   long long s;
+@@ -130,9 +130,9 @@ struct List *check_patients_assess(struct Village *village, struct List *list) {
+     if (p->time_left == 0) { 
+       s = village->seed;
+       rand = my_rand(s);
+-      village->seed = (long long)(rand * IM);
++      village->seed = rand;  /* NOFPU: was (long long)(rand * IM) */
+       label = village->label;
+-      if (rand > 0.1 || label == 0) {
++      if (rand > IM / 10 || label == 0) {  /* NOFPU: was rand > 0.1 */
+         removeList(&village->hosp.assess, p);
+         addList(&village->hosp.inside, p);
+         p->time_left = 10;
+@@ -196,15 +196,15 @@ struct Patient *generate_patient(struct Village *village)
+ {
+   long long       s,newseed;
+   struct Patient *patient;
+-  float rand;
++  long long rand;  /* NOFPU: was float */
+   int label;
+   
+   s = village->seed;
+   rand = my_rand(s);
+-  village->seed = (long long)(rand * IM);
++  village->seed = rand;  /* NOFPU: was (long long)(rand * IM) */
+   newseed = village->seed;
+   label = village->label;
+-  if (rand > 0.666) {
++  if (rand > (IM / 1000) * 666) {  /* NOFPU: was rand > 0.666 */
+     patient = (struct Patient *)malloc(sizeof(struct Patient));
+     patient->hosps_visited = 0;
+     patient->time = 0;
+diff --git a/health.h b/health.h
+index 680143a..9ad8a1e 100644
+--- a/health.h
++++ b/health.h
+@@ -25,9 +25,9 @@ extern long max_time;
+ extern long long seed;
+ 
+ struct Results {
+-  float                   total_patients;
+-  float                   total_time;
+-  float                   total_hosps; 
++  long long               total_patients;  /* NOFPU: was float */
++  long long               total_time;      /* NOFPU: was float */
++  long long               total_hosps;     /* NOFPU: was float */
+ };
+ 
+ struct Patient {
+@@ -83,7 +83,7 @@ struct Village {
+ 
+ struct Village *alloc_tree(int level, int label, struct Village *back);
+ void dealwithargs(int argc, char *argv[]);
+-float my_rand(long long idum);
++long long my_rand(long long idum);  /* NOFPU: returns [0, IM) */
+ struct Patient *generate_patient(struct Village *village);
+ void put_in_hosp(struct Hosp *hosp, struct Patient *patient);
+ void addList(struct List *list, struct Patient *patient);
+diff --git a/poisson.c b/poisson.c
+index 8b1ecbc..036cda8 100644
+--- a/poisson.c
++++ b/poisson.c
+@@ -8,10 +8,10 @@
+ #include <math.h>
+ #include "health.h"
+ 
+-float my_rand(long long idum)
++long long my_rand(long long idum)
+ {
+   long long  k;
+-  float answer;
++
+   
+   idum ^= MASK;
+   k = idum / IQ;
+@@ -19,8 +19,7 @@ float my_rand(long long idum)
+   idum ^= MASK;
+   if (idum < 0) 
+     idum  += IM;
+-  answer = AM * idum;
+-  return answer; 
++  return idum;  /* NOFPU: was AM * idum, a float in [0, 1) */
+ }
+ 
+ 

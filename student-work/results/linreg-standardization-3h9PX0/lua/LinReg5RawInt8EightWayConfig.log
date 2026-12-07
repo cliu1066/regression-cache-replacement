@@ -1,0 +1,18 @@
+
+========== Five-feature model, raw weights, evict highest - int8 - eight-way ==========
+CONFIG: LinReg5RawInt8EightWayConfig
+BENCHMARK: /workspace/output/workloads/lua.riscv
+lua
+functions 2, source bytes 1450
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+parse         8585938    3362297     402874     784639        400     211967     266566       1397       6302     138430
+opt           2642510     840443     123582     178147         41      88147      68667       1347       7424      47074
+codegen      11725678    3719184     528256     842124        123     315124     292911       4128       8101     255625
+exec          1587536     531933      65602     113009         33      38396      44045       1511        719      34398
+asm bytes 3881, exec 4286630156, tokens 631, folded 22, cse 0, spills 0
+total cycles 38732533 instret 13652349
+CHECKSUM,16120143574621617665
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11434' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.LinReg5RawInt8EightWayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)

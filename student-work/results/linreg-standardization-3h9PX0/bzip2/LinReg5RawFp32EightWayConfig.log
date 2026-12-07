@@ -1,0 +1,16 @@
+
+========== Five-feature model, raw weights, evict highest - fp32 - eight-way ==========
+CONFIG: LinReg5RawFp32EightWayConfig
+BENCHMARK: /workspace/output/workloads/bzip2.riscv
+bzip2
+input bytes 16384
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+compress     22582504   10868533    1443092    2005459          6     985744     108871         17        528     322618
+decompress    4239298    2406382     324316     361731       1921     172707      76412       3487        258      41481
+compressed bytes 4564
+total cycles 27471680 instret 13562923
+CHECKSUM,7629583894174744082
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11548' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.LinReg5RawFp32EightWayConfig/gen-collateral/TestDriver.v:158: Verilog $finish
+STATUS: completed (exit 0)
